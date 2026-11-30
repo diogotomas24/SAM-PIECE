@@ -18,7 +18,8 @@
   "Hui",
   "Jairo",
   "Teron",
-  "Prysas"
+  "Prysas",
+  "Éric"
  ],
  "recuerdos": [],
  "cartas": [
@@ -732,18 +733,21 @@
   {
    "id": 38,
    "num": "038",
-   "nombre": null,
-   "personajes": [],
-   "rareza": null,
+   "nombre": "Éric",
+   "personajes": [
+    "Éric"
+   ],
+   "rareza": "SR",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/038.webp",
    "modelos": [],
    "h": "88e55ab15646144cd1dcd764b98bd2c1365d8d6b9e74a56db77ef8d2284ffbe8",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null
+   "cancion": null,
+   "miniatura": "images/cartas/038-mini.webp"
   },
   {
    "id": 39,
