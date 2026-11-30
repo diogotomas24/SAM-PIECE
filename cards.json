@@ -694,34 +694,40 @@
   {
    "id": 36,
    "num": "036",
-   "nombre": null,
-   "personajes": [],
-   "rareza": null,
+   "nombre": "Samuel",
+   "personajes": [
+    "Samuel"
+   ],
+   "rareza": "R",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/036.webp",
    "modelos": [],
    "h": "aed8f62bd811da0d27bb382290523b2c6d6cfc9203d8457c16a4c360f3790611",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null
+   "cancion": null,
+   "miniatura": "images/cartas/036-mini.webp"
   },
   {
    "id": 37,
    "num": "037",
-   "nombre": null,
-   "personajes": [],
-   "rareza": null,
+   "nombre": "Samuel",
+   "personajes": [
+    "Samuel"
+   ],
+   "rareza": "L",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/037.webp",
    "modelos": [],
    "h": "24a8553089e5d333d97a818f853f2285a9f1d14721bb82541c552147a6d34564",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null
+   "cancion": null,
+   "miniatura": "images/cartas/037-mini.webp"
   },
   {
    "id": 38,
