@@ -19,7 +19,8 @@
   "Jairo",
   "Teron",
   "Prysas",
-  "Éric"
+  "Éric",
+  "Iván"
  ],
  "recuerdos": [],
  "cartas": [
@@ -752,18 +753,21 @@
   {
    "id": 39,
    "num": "039",
-   "nombre": null,
-   "personajes": [],
-   "rareza": null,
+   "nombre": "Iván",
+   "personajes": [
+    "Iván"
+   ],
+   "rareza": "L",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/039.webp",
    "modelos": [],
    "h": "321544a7aa73fa188aa2602e74bffc3edac904389e625307ddb41ca9cb9f6c6a",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null
+   "cancion": null,
+   "miniatura": "images/cartas/039-mini.webp"
   },
   {
    "id": 40,
