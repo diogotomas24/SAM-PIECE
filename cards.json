@@ -867,34 +867,40 @@
   {
    "id": 45,
    "num": "045",
-   "nombre": null,
-   "personajes": [],
-   "rareza": null,
+   "nombre": "Charlotte Samakuri",
+   "personajes": [
+    "Samuel"
+   ],
+   "rareza": "L",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/045.webp",
    "modelos": [],
    "h": "819c6d8f91e6285d48aab3330d7fd83f9eb41e085c1f4d54e45a0ec1b2d9817b",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null
+   "cancion": null,
+   "miniatura": "images/cartas/045-mini.webp"
   },
   {
    "id": 46,
    "num": "046",
-   "nombre": null,
-   "personajes": [],
-   "rareza": null,
+   "nombre": "Wanted",
+   "personajes": [
+    "Samuel"
+   ],
+   "rareza": "SR",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/046.webp",
    "modelos": [],
    "h": "c9edcf0fa27024d813305d7de76b21c58869c4b5ae4800b6593b023bfb93af79",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null
+   "cancion": null,
+   "miniatura": "images/cartas/046-mini.webp"
   },
   {
    "id": 47,
