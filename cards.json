@@ -772,82 +772,97 @@
   {
    "id": 40,
    "num": "040",
-   "nombre": null,
-   "personajes": [],
-   "rareza": null,
+   "nombre": "Comesaña",
+   "personajes": [
+    "Comesaña"
+   ],
+   "rareza": "SEC",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/040.webp",
    "modelos": [],
    "h": "8a9e2fe7cbaa0d85bfbde74714c9894db755e010cdcb866455d9acdc15466c46",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null
+   "cancion": null,
+   "miniatura": "images/cartas/040-mini.webp"
   },
   {
    "id": 41,
    "num": "041",
-   "nombre": null,
-   "personajes": [],
-   "rareza": null,
+   "nombre": "Antony",
+   "personajes": [
+    "Antony"
+   ],
+   "rareza": "SR",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/041.webp",
    "modelos": [],
    "h": "2fd01f5470625f1f7e3e892295f2cdb5126b228ce59bc814d7194ec0d605ccff",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null
+   "cancion": null,
+   "miniatura": "images/cartas/041-mini.webp"
   },
   {
    "id": 42,
    "num": "042",
-   "nombre": null,
-   "personajes": [],
-   "rareza": null,
+   "nombre": "Basuritas",
+   "personajes": [
+    "Samuel"
+   ],
+   "rareza": "SEC",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/042.webp",
    "modelos": [],
    "h": "f6d87046c32cb69e4800dad9ad67bee442b2f2d4fbc4e1d60a37ebd188c7f50e",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null
+   "cancion": null,
+   "miniatura": "images/cartas/042-mini.webp"
   },
   {
    "id": 43,
    "num": "043",
-   "nombre": null,
-   "personajes": [],
-   "rareza": null,
+   "nombre": "Sam DT2",
+   "personajes": [
+    "Samuel"
+   ],
+   "rareza": "SEC",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/043.webp",
    "modelos": [],
    "h": "b1851f664a54a49e449f8f5e484bab3e9a6a6c40296f4702a408921a1ebb960e",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null
+   "cancion": null,
+   "miniatura": "images/cartas/043-mini.webp"
   },
   {
    "id": 44,
    "num": "044",
-   "nombre": null,
-   "personajes": [],
-   "rareza": null,
+   "nombre": "Kesobras",
+   "personajes": [
+    "Kesobras"
+   ],
+   "rareza": "SR",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/044.webp",
    "modelos": [],
    "h": "ac504ad7bb37963a9bc9cdc1fd7e895ac679cdaf8a2aad6c9f84bcf085127aae",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null
+   "cancion": null,
+   "miniatura": "images/cartas/044-mini.webp"
   },
   {
    "id": 45,
