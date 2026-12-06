@@ -905,18 +905,21 @@
   {
    "id": 47,
    "num": "047",
-   "nombre": null,
-   "personajes": [],
-   "rareza": null,
+   "nombre": "Mercader",
+   "personajes": [
+    "Mercader"
+   ],
+   "rareza": "R",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/047.webp",
    "modelos": [],
    "h": "8634cf728c87175b0c3053dffbca95b943a95cfc57f6f673f486fecaa2da6755",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null
+   "cancion": null,
+   "miniatura": "images/cartas/047-mini.webp"
   },
   {
    "id": 48,
