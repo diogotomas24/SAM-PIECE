@@ -924,50 +924,59 @@
   {
    "id": 48,
    "num": "048",
-   "nombre": null,
-   "personajes": [],
-   "rareza": null,
+   "nombre": "Lacal",
+   "personajes": [
+    "Lacal"
+   ],
+   "rareza": "P",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/048.webp",
    "modelos": [],
    "h": "ed3eb89894068eacbe0219e4ffe13be9d014ce1e88252e31ea6a60c9c10cb57e",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null
+   "cancion": null,
+   "miniatura": "images/cartas/048-mini.webp"
   },
   {
    "id": 49,
    "num": "049",
-   "nombre": null,
-   "personajes": [],
-   "rareza": null,
+   "nombre": "Monkey.D.Luffy",
+   "personajes": [
+    "Samuel"
+   ],
+   "rareza": "L",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/049.webp",
    "modelos": [],
    "h": "1d46246ad217c96414de0e060554c4a6161c067000d285985d2d4bd3fb652680",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null
+   "cancion": null,
+   "miniatura": "images/cartas/049-mini.webp"
   },
   {
    "id": 50,
    "num": "050",
-   "nombre": null,
-   "personajes": [],
-   "rareza": null,
+   "nombre": "Nico Gonzi",
+   "personajes": [
+    "Lara"
+   ],
+   "rareza": "UC",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/050.webp",
    "modelos": [],
    "h": "f243d8b01ce695d4f927445c64279913c2ba3029acc4c26a6438c3e6c4d7801a",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null
+   "cancion": null,
+   "miniatura": "images/cartas/050-mini.webp"
   },
   {
    "id": 51,
