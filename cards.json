@@ -981,18 +981,21 @@
   {
    "id": 51,
    "num": "051",
-   "nombre": null,
-   "personajes": [],
-   "rareza": null,
+   "nombre": "Fernandez",
+   "personajes": [
+    "Fernández"
+   ],
+   "rareza": "SEC",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/051.webp",
    "modelos": [],
    "h": "ba461a2cdd6c34ac80f79f5892b6f213d7b1ed98206afc7d5967ae7e19a42154",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null
+   "cancion": null,
+   "miniatura": "images/cartas/051-mini.webp"
   },
   {
    "id": 52,
