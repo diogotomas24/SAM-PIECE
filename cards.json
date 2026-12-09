@@ -1076,50 +1076,59 @@
   {
    "id": 56,
    "num": "056",
-   "nombre": null,
-   "rareza": null,
+   "nombre": "Sergey.D.Sogas",
+   "rareza": "P",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/056.webp",
    "dedicatoria": null,
    "audio": null,
    "cancion": null,
-   "personajes": [],
+   "personajes": [
+    "Diogo"
+   ],
    "modelos": [],
-   "h": "fc732aa05cd81233d4c0811516f501d60b447ba51bcf652c4521e7beededdfe5"
+   "h": "fc732aa05cd81233d4c0811516f501d60b447ba51bcf652c4521e7beededdfe5",
+   "miniatura": "images/cartas/056-mini.webp"
   },
   {
    "id": 57,
    "num": "057",
-   "nombre": null,
-   "rareza": null,
+   "nombre": "Monkey.D.Samy",
+   "rareza": "P",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/057.webp",
    "dedicatoria": null,
    "audio": null,
    "cancion": null,
-   "personajes": [],
+   "personajes": [
+    "Samuel"
+   ],
    "modelos": [],
-   "h": "348930781c5d7c7badbeb5c1b38c7ecf5fcc9d841899145d4afe456c8c86f348"
+   "h": "348930781c5d7c7badbeb5c1b38c7ecf5fcc9d841899145d4afe456c8c86f348",
+   "miniatura": "images/cartas/057-mini.webp"
   },
   {
    "id": 58,
    "num": "058",
-   "nombre": null,
-   "rareza": null,
+   "nombre": "Sergio Soguero",
+   "rareza": "SR",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/058.webp",
    "dedicatoria": null,
    "audio": null,
    "cancion": null,
-   "personajes": [],
+   "personajes": [
+    "Sergio Soguero"
+   ],
    "modelos": [],
-   "h": "78ed4761a0b2d8d62ad0ab00e5cdbb8d1b1697dafa24474581416bcee6f078a3"
+   "h": "78ed4761a0b2d8d62ad0ab00e5cdbb8d1b1697dafa24474581416bcee6f078a3",
+   "miniatura": "images/cartas/058-mini.webp"
   },
   {
    "id": 59,
