@@ -1133,18 +1133,21 @@
   {
    "id": 59,
    "num": "059",
-   "nombre": null,
-   "rareza": null,
+   "nombre": "Sam & Vitto & Billy",
+   "rareza": "R",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/059.webp",
    "dedicatoria": null,
    "audio": null,
    "cancion": null,
-   "personajes": [],
+   "personajes": [
+    "Sam & Vitto & Billy"
+   ],
    "modelos": [],
-   "h": "101a2d17ab04be6e37716f153f0d21457ab14028e9efc27a8d5576950b3e7052"
+   "h": "101a2d17ab04be6e37716f153f0d21457ab14028e9efc27a8d5576950b3e7052",
+   "miniatura": "images/cartas/059-mini.webp"
   },
   {
    "id": 60,
