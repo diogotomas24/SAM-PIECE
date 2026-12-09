@@ -1000,34 +1000,40 @@
   {
    "id": 52,
    "num": "052",
-   "nombre": null,
-   "personajes": [],
-   "rareza": null,
+   "nombre": "Teddy",
+   "personajes": [
+    "Diogo"
+   ],
+   "rareza": "L",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/052.webp",
    "modelos": [],
    "h": "3a2e389d5ecf8e8356623c6d6c8c6cf693a3e8f8a8640fce2b9c8863d2bdeee0",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null
+   "cancion": null,
+   "miniatura": "images/cartas/052-mini.webp"
   },
   {
    "id": 53,
    "num": "053",
-   "nombre": null,
-   "personajes": [],
-   "rareza": null,
+   "nombre": "Luis Pacheco",
+   "personajes": [
+    "Luis Pacheco"
+   ],
+   "rareza": "R",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/053.webp",
    "modelos": [],
    "h": "40e11ca5f774425ec3eaa9b53fa8b185b9f7300a81eba38702fc4e4adf1fce73",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null
+   "cancion": null,
+   "miniatura": "images/cartas/053-mini.webp"
   },
   {
    "id": 54,
