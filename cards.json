@@ -1038,34 +1038,40 @@
   {
    "id": 54,
    "num": "054",
-   "nombre": null,
-   "personajes": [],
-   "rareza": null,
+   "nombre": "Monkey.D.Sam",
+   "personajes": [
+    "Monkey.D.Sam"
+   ],
+   "rareza": "L",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/054.webp",
    "modelos": [],
    "h": "38c3e70c6a90640dbef6cc9401135e8c3010429d40d7a027030f432a6232c881",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null
+   "cancion": null,
+   "miniatura": "images/cartas/054-mini.webp"
   },
   {
    "id": 55,
    "num": "055",
-   "nombre": null,
-   "rareza": null,
+   "nombre": "Sam.D.Roger",
+   "rareza": "SR",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/055.webp",
    "dedicatoria": null,
    "audio": null,
    "cancion": null,
-   "personajes": [],
+   "personajes": [
+    "Samuel"
+   ],
    "modelos": [],
-   "h": "b665572d62b9f393b4d16a8d8941252a1a4dc4843bf35442262fe3768a994e16"
+   "h": "b665572d62b9f393b4d16a8d8941252a1a4dc4843bf35442262fe3768a994e16",
+   "miniatura": "images/cartas/055-mini.webp"
   },
   {
    "id": 56,
