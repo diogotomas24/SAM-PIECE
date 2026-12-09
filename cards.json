@@ -1152,18 +1152,21 @@
   {
    "id": 60,
    "num": "060",
-   "nombre": null,
-   "rareza": null,
+   "nombre": "Soguii",
+   "rareza": "R",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/060.webp",
    "dedicatoria": null,
    "audio": null,
    "cancion": null,
-   "personajes": [],
+   "personajes": [
+    "Sergio Soguero"
+   ],
    "modelos": [],
-   "h": "b229129e61270dc01b7c28aac9a6b6516fc393f15558829df7f82aa46ca86e41"
+   "h": "b229129e61270dc01b7c28aac9a6b6516fc393f15558829df7f82aa46ca86e41",
+   "miniatura": "images/cartas/060-mini.webp"
   },
   {
    "id": 61,
