@@ -1171,34 +1171,40 @@
   {
    "id": 61,
    "num": "061",
-   "nombre": null,
-   "rareza": null,
+   "nombre": "Estela Vivi",
+   "rareza": "SR",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/061.webp",
    "dedicatoria": null,
    "audio": null,
    "cancion": null,
-   "personajes": [],
+   "personajes": [
+    "Estela"
+   ],
    "modelos": [],
-   "h": "e3a03863e8c2dca1b4534368cccc9975ad8ad6fb0836ebb1c5a619ac7bc9ec34"
+   "h": "e3a03863e8c2dca1b4534368cccc9975ad8ad6fb0836ebb1c5a619ac7bc9ec34",
+   "miniatura": "images/cartas/061-mini.webp"
   },
   {
    "id": 62,
    "num": "062",
-   "nombre": null,
-   "rareza": null,
+   "nombre": "Estela",
+   "rareza": "SR",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/062.webp",
    "dedicatoria": null,
    "audio": null,
    "cancion": null,
-   "personajes": [],
+   "personajes": [
+    "Estela"
+   ],
    "modelos": [],
-   "h": "a300f24865dc0ace10ba2f0cfac3b2bbf3c32a22cb50a2a3fb526bc2d93219a7"
+   "h": "a300f24865dc0ace10ba2f0cfac3b2bbf3c32a22cb50a2a3fb526bc2d93219a7",
+   "miniatura": "images/cartas/062-mini.webp"
   },
   {
    "id": 63,
