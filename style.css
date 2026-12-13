@@ -649,8 +649,8 @@ body{background:var(--navy-1)}
 /* Liga Cabezones */
 .lig-sub{color:#c9b888;font-size:14px;margin:4px 0 14px}
 .lig-picks{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;scrollbar-width:none}
-.lig-pick{flex:0 0 68px;display:flex;flex-direction:column;align-items:center;gap:4px;background:rgba(8,14,36,.7);border:1px solid rgba(232,202,133,.25);border-radius:14px;padding:6px 4px;color:#e8d5af;font-size:11px;cursor:pointer}
-.lig-pick img{width:54px;height:54px;object-fit:cover;object-position:50% 10%;border-radius:50%}
+.lig-pick{flex:0 0 78px;display:flex;flex-direction:column;align-items:center;gap:4px;background:rgba(8,14,36,.7);border:1px solid rgba(232,202,133,.25);border-radius:14px;padding:6px 4px;color:#e8d5af;font-size:11px;cursor:pointer}
+.lig-pick img{width:60px;height:60px;object-fit:cover;object-position:50% 10%;border-radius:50%}
 .lig-pick.on{border-color:#e8ca85;box-shadow:0 0 14px rgba(232,202,133,.5)}
 .lig-isle{display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;background:rgba(8,14,36,.75);border:1px solid rgba(232,202,133,.2);margin-bottom:8px}
 .lig-isle.ok{border-color:#e8ca85}

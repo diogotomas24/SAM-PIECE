@@ -1,7 +1,7 @@
 // Liga Cabezones: minijuego de fútbol con los personajes de las cartas.
 // Progreso propio en localStorage (no entra en la copia de seguridad de la colección).
 
-const W = 800, H = 440, GROUND = H - 30, GOAL_H = 130, R = 34, BR = 13, FOOT = R * 1.4;
+const W = 800, H = 440, GROUND = H - 30, GOAL_H = 130, R = 44, BR = 16, FOOT = R * 1.4;
 const LS = 'sampiece.liga';
 const TEAM_YOU = '#3a7bd5', TEAM_CPU = '#d54a3a';
 const sprites = new Map();
@@ -46,7 +46,7 @@ export function viewLiga(c) {
   const equipo = jugables.find(x => x.num === d.equipo) || jugables[0];
 
   const picks = jugables.map(x => `<button class="lig-pick ${x.num === equipo.num ? 'on' : ''}" data-num="${esc(x.num)}">
-      <img src="/${esc(x.miniatura)}" alt=""><small>${esc(x.nombre)}</small></button>`).join('');
+      <img src="/${esc(x.miniatura)}" alt=""><small>#${esc(x.num)}</small><small>${esc(x.nombre)}</small></button>`).join('');
 
   const isles = islas.map(is => {
     const r = rivalOf(S, is.n);
