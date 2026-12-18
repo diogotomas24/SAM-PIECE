@@ -1285,54 +1285,6 @@
    "personajes": [],
    "modelos": [],
    "h": "74e3cf1a0f556752d7996788969e9a18ace79b3d879f22fedc7912652a888203"
-  },
-  {
-   "id": 68,
-   "num": "068",
-   "nombre": null,
-   "rareza": null,
-   "sobre": null,
-   "recompensa": null,
-   "frase": null,
-   "imagen": null,
-   "dedicatoria": null,
-   "audio": null,
-   "cancion": null,
-   "personajes": [],
-   "modelos": [],
-   "h": "d7fcb65e10c48048593adf8b570686617f623a04958941beaf85c8d7b6910b6b"
-  },
-  {
-   "id": 69,
-   "num": "069",
-   "nombre": null,
-   "rareza": null,
-   "sobre": null,
-   "recompensa": null,
-   "frase": null,
-   "imagen": null,
-   "dedicatoria": null,
-   "audio": null,
-   "cancion": null,
-   "personajes": [],
-   "modelos": [],
-   "h": "d5e113e3dad5f7a91966d7f32fc4811498fc7bbda0d3ef37235f2fc4d1f56d46"
-  },
-  {
-   "id": 70,
-   "num": "070",
-   "nombre": null,
-   "rareza": null,
-   "sobre": null,
-   "recompensa": null,
-   "frase": null,
-   "imagen": null,
-   "dedicatoria": null,
-   "audio": null,
-   "cancion": null,
-   "personajes": [],
-   "modelos": [],
-   "h": "050812eb9ae35514f9db2e579cf99531be83f7e72393a6eca87fa0887620c955"
   }
  ]
 }
