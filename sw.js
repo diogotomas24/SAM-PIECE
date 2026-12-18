@@ -1,7 +1,7 @@
 // Service worker de SAM PIECE 3D: app disponible sin conexión.
 // Al cambiar archivos de la app, sube CACHE para que los móviles descarguen la versión nueva.
-const CACHE = 'sampiece-0.8.1';
-const SHELL = ['/', '/index.html', '/app.js', '/fx.js', '/liga.js', '/style.css', '/cards.json', '/manifest.webmanifest',
+const CACHE = 'sampiece-0.8.2';
+const SHELL = ['/', '/index.html', '/app.js', '/fx.js', '/style.css', '/cards.json', '/manifest.webmanifest',
   '/icons/app-s-192.png', '/icons/app-s-512.png', '/icons/apple-touch-icon-s.png'];
 
 self.addEventListener('install', e => {

@@ -3,7 +3,6 @@
 // Rutas ocultas para pruebas: #pruebas, #diagnostico, #grupo
 
 import { startBackground, pauseBackground, requestGyro, unlockAudio, sfx, haptic, isSoundOn, setSound, waveFlag } from './fx.js';
-import { viewLiga } from './liga.js';
 
 const VERSION = '0.6.0';
 const KEY = 'sampiece.v1';
@@ -232,7 +231,6 @@ function shell(active, inner) {
     <nav class="nav"><div class="nav-in">
       <a href="#inicio" class="${active === 'inicio' ? 'on' : ''}">${ICON.home}<span>Inicio</span></a>
       <a href="#coleccion" class="${active === 'coleccion' ? 'on' : ''}">${ICON.album}<span>Álbum</span></a>
-      <a href="#liga" class="${active === 'liga' ? 'on' : ''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l3.4 2.5-1.3 4h-4.2L8.6 10z"/></svg><span>Liga</span></a>
       <a href="#escaner" class="scan-tab ${active === 'escaner' ? 'on' : ''}"><i>${ICON.scan}</i><span>Escanear</span></a>
       <a href="#tripulacion" class="${active === 'tripulacion' ? 'on' : ''}">${ICON.crew}<span>Tripulación</span></a>
       <a href="#perfil" class="${active === 'perfil' ? 'on' : ''}">${ICON.captain}<span>Capitán</span></a>
@@ -1276,7 +1274,6 @@ function route() {
   else if (h === 'perfil') viewPerfil();
   else if (h === 'tripulacion') viewTripulacion();
   else if (h === 'rocola') viewRocola();
-  else if (h === 'liga') viewLiga({ S, islas: ISLAS, shell, toast, sfx, haptic, go });
   else if (h === 'coleccion') viewColeccion();
   else if (h === 'mapa') viewMapa();
   else if (h === 'museo') viewMuseo();
