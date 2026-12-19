@@ -171,7 +171,7 @@ const ISLAS = [
   { n: 7, nombre: 'Isla del Desierto', x: .22, y: .49 }, { n: 8, nombre: 'Isla Marina', x: .23, y: .63 },
   { n: 9, nombre: 'Isla Selvática', x: .76, y: .48 }, { n: 10, nombre: 'Isla Fantasma', x: .76, y: .63 },
   { n: 11, nombre: 'Isla Industrial', x: .25, y: .78 }, { n: 12, nombre: 'Isla del Tesoro', x: .72, y: .79 },
-  { n: 13, nombre: 'Sam Royale', x: .50, y: .90, extra: true },
+  { n: 13, nombre: 'Sam Royale', x: .42, y: .86, extra: true },
 ];
 // Dirección de Sam Royale cuando esté publicada. Mientras esté vacía, la isla dice "llegará pronto".
 const SAM_ROYALE_URL = 'https://sam-royale.vercel.app';
@@ -535,8 +535,8 @@ function viewMapa() {
     <p class="map-sub">12 islas · ${S.cards.length} cartas · un tesoro</p>
     <div class="bigmap ornate"><div class="bm-in">
       <img src="${ASSETS.mapa}" alt="Mapa de las 12 islas" decoding="async">
-      ${ISLAS.map((i, k) => `<button class="isle ${estados[k]}" data-n="${i.n}" style="left:${i.x * 100}%;top:${i.y * 100}%" aria-label="${esc(i.nombre)}">
-        <span class="fogc"></span>${estados[k] === 'conquistada' ? `<span class="flag">${MEDAL_ICO.crown}</span>` : ''}<span class="iname">${esc(i.nombre)}</span></button>`).join('')}
+      ${ISLAS.map((i, k) => `<button class="isle ${estados[k]}${i.extra ? ' extra' : ''}" data-n="${i.n}" style="left:${i.x * 100}%;top:${i.y * 100}%" aria-label="${esc(i.nombre)}">
+        <span class="fogc"></span>${estados[k] === 'conquistada' || i.extra ? `<span class="flag">${MEDAL_ICO.crown}</span>` : ''}<span class="iname">${esc(i.nombre)}</span></button>`).join('')}
       <div class="ship-pin" style="left:${actual.x * 100}%;top:${actual.y * 100}%"><svg viewBox="0 0 48 40"><path d="M4 26h40l-6 10H10z" fill="#6b4a1c" stroke="#E8CA85" stroke-width="1.5"/><path d="M23 4v22" stroke="#E8CA85" stroke-width="2"/><path d="M24 6c10 3 14 9 12 17H24z" fill="#f4f2ec"/><path d="M22 8c-8 3-11 8-10 14h10z" fill="#E8D5AF"/><path d="M23 4h9l-2 3 2 3h-9z" fill="#061222"/></svg></div>
     </div></div>
     <div class="ornate isles-count"><span>Islas exploradas</span><b class="gold-text">${exploradas} / ${ISLAS.filter(i => !i.extra).length}</b></div>`);

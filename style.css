@@ -645,3 +645,9 @@ body{background:var(--navy-1)}
 .chip.r-manga b{color:#fff;background:#050505}
 .chip.on{color:#1a1204;background:var(--metal-gold);box-shadow:0 0 0 1px #f6e3b0 inset,0 0 14px rgba(232,202,133,.45)}
 .chip.on b{background:rgba(6,18,34,.85);color:var(--gold-2)}
+
+/* Isla 13 (Sam Royale): sin ilustración, corona dorada en el centro */
+.isle.extra{width:12%;aspect-ratio:1}
+.isle.extra .flag{top:50%;right:auto;left:50%;width:40px;height:40px;transform:translate(-50%,-50%)}
+.isle.extra .flag svg{width:22px;height:22px}
+.isle.extra .iname{bottom:-38%}
