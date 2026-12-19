@@ -174,7 +174,7 @@ const ISLAS = [
   { n: 13, nombre: 'Sam Royale', x: .50, y: .90, extra: true },
 ];
 // Dirección de Sam Royale cuando esté publicada. Mientras esté vacía, la isla dice "llegará pronto".
-const SAM_ROYALE_URL = '';
+const SAM_ROYALE_URL = 'https://sam-royale.vercel.app';
 
 // ---------- rarezas -> animación ----------
 const TIERS = {
