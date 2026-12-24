@@ -1266,34 +1266,38 @@
   {
    "id": 66,
    "num": "066",
-   "nombre": null,
-   "rareza": null,
+   "nombre": "S.S.Martin",
+   "rareza": "SR",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/066.webp",
    "dedicatoria": null,
    "audio": null,
    "cancion": null,
-   "personajes": [],
+   "personajes": [
+    "Sergio Soguero"
+   ],
    "modelos": [],
-   "h": "290ffac87cc8820058d2940dd463f067a308c635fd4c85379c197bccc462584b"
+   "h": "290ffac87cc8820058d2940dd463f067a308c635fd4c85379c197bccc462584b",
+   "miniatura": "images/cartas/066-mini.webp"
   },
   {
    "id": 67,
    "num": "067",
-   "nombre": null,
-   "rareza": null,
+   "nombre": "Wrap-Slider",
+   "rareza": "SP",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/067.webp",
    "dedicatoria": null,
    "audio": null,
    "cancion": null,
    "personajes": [],
    "modelos": [],
-   "h": "74e3cf1a0f556752d7996788969e9a18ace79b3d879f22fedc7912652a888203"
+   "h": "74e3cf1a0f556752d7996788969e9a18ace79b3d879f22fedc7912652a888203",
+   "miniatura": "images/cartas/067-mini.webp"
   }
  ]
 }
