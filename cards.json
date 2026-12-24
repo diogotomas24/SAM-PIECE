@@ -296,6 +296,23 @@
    "miniatura": "images/cartas/014-mini.webp"
   },
   {
+   "id": 15,
+   "num": "015",
+   "nombre": "DON!! Zapatillas",
+   "personajes": [],
+   "rareza": "R",
+   "sobre": null,
+   "recompensa": null,
+   "frase": null,
+   "imagen": "images/cartas/015.webp",
+   "modelos": [],
+   "h": "3a741fcaab7e1fa290cffbc7313b46a967d80b2e5f80ab3d254b3a95aaab3bf2",
+   "dedicatoria": null,
+   "audio": null,
+   "cancion": null,
+   "miniatura": "images/cartas/015-mini.webp"
+  },
+  {
    "id": 16,
    "num": "016",
    "nombre": "Jairo",
