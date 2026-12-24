@@ -503,7 +503,7 @@ function islaEstado(n) {
 function viewInicio() {
   const n = count(), total = S.cards.length, ti = titulo(n);
   const pct = total ? (n / total * 100) : 0;
-  const exploradas = ISLAS.filter(i => !i.extra && islaEstado(i.n) !== 'bloqueada').length;
+  const exploradas = ISLAS.filter(i => !i.extra && islandState(i.n).started).length;
   shell('inicio', `
     ${installBanner()}
     <p class="greet">${n ? 'La aventura continúa, Samuel' : 'Tu aventura comienza, Samuel'}</p>
@@ -528,7 +528,7 @@ function viewInicio() {
 function viewMapa() {
   const estados = ISLAS.map(i => islaEstado(i.n));
   const actual = ISLAS[Math.max(0, estados.findIndex(e => e !== 'conquistada'))] || ISLAS[11];
-  const exploradas = estados.filter((e, k) => !ISLAS[k].extra && e !== 'bloqueada').length;
+  const exploradas = ISLAS.filter(i => !i.extra && islandState(i.n).started).length;
   shell('inicio', `
     <div class="h"><h1 class="gold-text">El Gran Mapa</h1><a class="btn ghost small" href="#inicio">Volver</a></div>
     <p class="map-sub">12 islas · ${S.cards.length} cartas · un tesoro</p>
