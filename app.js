@@ -499,7 +499,6 @@ function islaEstado(n) {
 function viewInicio() {
   const n = count(), total = S.cards.length, ti = titulo(n);
   const pct = total ? (n / total * 100) : 0;
-  const ultima = S.cards.filter(c => S.unlocked[c.num]).sort((a, b) => S.unlocked[b.num].t.localeCompare(S.unlocked[a.num].t))[0];
   const exploradas = ISLAS.filter(i => !i.extra && islaEstado(i.n) !== 'bloqueada').length;
   shell('inicio', `
     ${installBanner()}
@@ -516,12 +515,8 @@ function viewInicio() {
     </a>
     <div class="quick">
       <a href="#coleccion" class="q"><i>${ICON.album}</i><span>Mi colección</span></a>
-      <a href="#museo" class="q"><i>${ICON.museum}</i><span>Museo 3D</span></a>
       <a href="#tripulacion" class="q"><i>${ICON.crew}</i><span>Tripulación</span></a>
-      <a href="#diario" class="q"><i>${ICON.diary}</i><span>Diario</span></a>
-    </div>
-    ${ultima ? `<a class="ornate last-card" href="#carta-${ultima.num}"><div class="lc-img">${cardHTML(ultima, { link: false })}</div>
-      <div><span class="hp-k">Última carta conseguida</span><b>${esc(ultima.nombre || 'Carta ' + ultima.num)}</b><small>${esc(rarezaNombre(ultima) || 'Nº ' + ultima.num)} · Nº ${ultima.num}</small></div></a>` : ''}`);
+    </div>`);
   const nb = $('#nob'); if (nb) nb.onclick = () => { try { sessionStorage.setItem('sp-nobanner', '1'); } catch { } $('#banner').remove(); };
 }
 
