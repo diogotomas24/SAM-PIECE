@@ -666,7 +666,6 @@ function viewPerfil() {
   const ti = titulo(n);
   const sobres = ISLANDS.filter(is => islandState(is.n).done).length;
   const logrosHechos = LOGROS.filter(l => S.logros[l.id]).length;
-  const bit = S.cards.filter(c => S.unlocked[c.num]).sort((a, b) => S.unlocked[b.num].t.localeCompare(S.unlocked[a.num].t));
   shell('perfil', `
     <div class="captain">
       <div class="cap-emblem"><img src="${ASSETS.emblema}" alt="Emblema SAM PIECE"></div>
@@ -682,10 +681,6 @@ function viewPerfil() {
       return `<div class="medal${ok ? ' ok' : ''}"><div class="m-ico">${ok || !l.secreto ? MEDAL_ICO[l.ico] : '?'}</div>
         <b>${ok || !l.secreto ? esc(l.t) : 'Logro secreto'}</b><span>${ok || !l.secreto ? esc(l.d) : 'Sigue explorando…'}</span></div>`;
     }).join('')}</div></div>
-    <div class="panel"><h2>Bitácora</h2>${bit.length ? `<ol class="log">${bit.map(c => `<li><a href="#carta-${c.num}">
-      <span class="ld">${esc(new Date(S.unlocked[c.num].t).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }))}</span>
-      <span class="lt">${esc(c.nombre || 'Carta ' + c.num)}</span><span class="lr">${esc(rarezaNombre(c) || 'Nº ' + c.num)}</span></a></li>`).join('')}</ol>`
-      : '<p class="muted">Aquí quedará el diario de tu viaje: cada carta que consigas, con su fecha.</p>'}</div>
     <div class="panel"><h2>Copia de seguridad</h2>
       <p>Guarda este texto (por ejemplo, en Notas). Si cambias de móvil, pégalo abajo para recuperar tus cartas. También puedes volver a escanearlas.</p>
       <textarea id="bk" readonly>${n ? esc(exportBackup()) : 'Aún no tienes cartas.'}</textarea>
