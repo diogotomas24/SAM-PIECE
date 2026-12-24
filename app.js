@@ -13,7 +13,7 @@ const T0 = performance.now();
 const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
 
-const S = { cards: [], byNum: new Map(), unlocked: {}, logros: {}, crew: [], mensajeFinal: null, storageOK: true, persisted: null, lastNew: null };
+const S = { cards: [], byNum: new Map(), unlocked: {}, sobres: {}, sobresDef: [], logros: {}, crew: [], mensajeFinal: null, storageOK: true, persisted: null, lastNew: null };
 const diag = {};
 
 // ---------- utilidades ----------
@@ -42,25 +42,25 @@ function loadProgress() {
   try {
     const raw = localStorage.getItem(KEY);
     const j = raw ? JSON.parse(raw) : {};
-    S.unlocked = j.cartas || {}; S.logros = j.logros || {};
-  } catch { S.storageOK = false; S.unlocked = {}; S.logros = {}; }
+    S.unlocked = j.cartas || {}; S.sobres = j.sobres || {}; S.logros = j.logros || {};
+  } catch { S.storageOK = false; S.unlocked = {}; S.sobres = {}; S.logros = {}; }
 }
 function saveProgress() {
-  try { localStorage.setItem(KEY, JSON.stringify({ v: 1, actualizado: new Date().toISOString(), cartas: S.unlocked, logros: S.logros })); return true; }
+  try { localStorage.setItem(KEY, JSON.stringify({ v: 1, actualizado: new Date().toISOString(), cartas: S.unlocked, sobres: S.sobres, logros: S.logros })); return true; }
   catch { S.storageOK = false; return false; }
 }
 async function askPersist() {
   try { if (navigator.storage?.persist) S.persisted = (await navigator.storage.persisted()) || (await navigator.storage.persist()); } catch { }
 }
-// Copia de seguridad: los propios códigos de las cartas (se validan al importar)
-const exportBackup = () => 'SAMPIECE1:' + Object.values(S.unlocked).filter(u => !u.p).map(u => u.c.slice(3)).sort().join('.');
+// Copia de seguridad: los códigos de los sobres abiertos (se validan al importar)
+const exportBackup = () => 'SAMPIECE2:' + Object.values(S.sobres).map(x => x.c.slice(3)).sort().join('.');
 async function importBackup(text) {
   const codes = (text.match(/[a-z0-9]{10}/gi) || []).map(c => 'sp-' + c.toLowerCase());
   let added = 0, bad = 0;
   for (const code of codes) {
-    const card = await cardForCode(code);
-    if (!card) { bad++; continue; }
-    if (!S.unlocked[card.num]) { S.unlocked[card.num] = { t: new Date().toISOString(), c: code }; added++; }
+    const def = await sobreForCode(code);
+    if (!def) { bad++; continue; }
+    if (!S.sobres[def.n]) { unlockSobre(def.n, code); added++; }
   }
   if (added) saveProgress();
   return { added, bad, total: codes.length };
@@ -100,9 +100,15 @@ function sha256js(ascii) {
   }
   return h.map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
 }
-async function cardForCode(code) {
+async function sobreForCode(code) {
   const h = await sha256('sampiece:' + code);
-  return S.cards.find(c => c.h === h) || null;
+  return S.sobresDef.find(x => x.h === h) || null;
+}
+// Marca como abiertas todas las cartas del sobre n (sin animación)
+function unlockSobre(n, code) {
+  const t = new Date().toISOString();
+  for (const c of S.cards) if (c.sobre === n && !S.unlocked[c.num]) S.unlocked[c.num] = { t, c: code };
+  S.sobres[n] = { t, c: code };
 }
 
 // ---------- iconos (originales) ----------
@@ -379,7 +385,7 @@ function viewFicha(num) {
           <p class="quote">${c.frase ? '«' + esc(c.frase) + '»' : '«Frase por escribir»'}</p>
           <div class="seal">SAM<br>PIECE</div></div>
           ${c.modelos?.length ? `<a class="btn" href="#figura-${c.num}" style="width:100%;margin-top:30px">Ver figura 3D</a>` : ''}`
-        : `<div class="panel"><h2>Carta bloqueada</h2><p>Encuentra esta carta en uno de tus sobres y escanea su código para desbloquearla.</p></div>
+        : `<div class="panel"><h2>Carta bloqueada</h2><p>Abre el sobre donde está esta carta escaneando su QR.</p></div>
            <a class="btn" href="#escaner" style="width:100%">Escanear</a>`}
       </div></div>`);
   const show = $('#show'), fc = $('#fc'), fcin = $('#fcin');
@@ -620,7 +626,7 @@ function viewEscaner() {
   shell('escaner', `
     <div class="h"><h1>Escanear</h1></div>
     <div class="panel"><h2>Cámara</h2>
-      <p>Apunta al código QR de la carta.</p>
+      <p>Apunta al QR de tu sobre.</p>
       <button class="btn" id="cam" style="margin-top:8px;width:100%">Abrir cámara</button>
       <div class="msg" id="cammsg"></div></div>
     <div class="panel"><h2>Desde una foto</h2>
@@ -628,7 +634,7 @@ function viewEscaner() {
       <label class="btn ghost" style="margin-top:8px">Elegir foto<input type="file" accept="image/*" id="qrfile" hidden></label>
       <div class="msg" id="qrmsg"></div></div>
     <div class="panel"><h2>Código manual</h2>
-      <p>Escribe el código impreso bajo el QR.</p>
+      <p>Escribe el código impreso bajo el QR del sobre.</p>
       <form class="row" id="codeform" style="margin-top:8px"><input type="text" id="code" placeholder="sp-xxxxxxxxxx" autocomplete="off" autocapitalize="off" spellcheck="false">
       <button class="btn" type="submit">Abrir</button></form>
       <div class="msg" id="codemsg"></div></div>`);
@@ -846,14 +852,45 @@ const attempts = [];
 async function handleCode(code) {
   const now = Date.now(); while (attempts.length && now - attempts[0] > 60000) attempts.shift();
   if (attempts.length >= 6) { await dialog({ title: 'Demasiados intentos', body: 'Espera un minuto antes de probar otro código.' }); return go('escaner'); }
-  const card = await cardForCode(code);
-  if (!card) { attempts.push(now); await dialog({ title: 'Código no reconocido', body: 'Este código no pertenece a ninguna carta de SAM PIECE.' }); return go('escaner'); }
-  if (S.unlocked[card.num]) { toast('Ya tenías esta carta en tu colección'); return go('carta-' + card.num); }
-  S.unlocked[card.num] = { t: new Date().toISOString(), c: code };
+  const def = await sobreForCode(code);
+  if (!def) { attempts.push(now); await dialog({ title: 'Código no reconocido', body: 'Este código no pertenece a ningún sobre de SAM PIECE.' }); return go('escaner'); }
+  if (S.sobres[def.n]) { toast('Ya habías abierto este sobre'); sobreFiltro = def.n; return go('coleccion'); }
+  const cartas = S.cards.filter(c => c.sobre === def.n);
+  unlockSobre(def.n, code);
   if (!saveProgress()) toast('Atención: este navegador no guarda la colección', 4000);
-  S.lastNew = card.num;
-  await playUnlock(card, tierOf(card));
-  await afterUnlock(card);
+  await openSobre(def.n, cartas);
+  await showIsland(def.n);
+  const nuevos = checkLogros();
+  if (count() === S.cards.length) await showTreasure();
+  for (const l of nuevos) logroToast(l);
+  go('mapa');
+}
+
+// Animación del sobre: se rasga, salen sus cartas una a una
+function openSobre(n, cartas) {
+  return new Promise(res => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const o = document.createElement('div'); o.className = 'sobre-open';
+    o.innerHTML = `<div class="so-in">
+      <div class="so-k">SOBRE ${n}</div>
+      <div class="so-env"><div class="so-flap"></div><div class="so-seal"></div></div>
+      <div class="so-cards"></div>
+      <button class="btn so-btn" hidden>Continuar</button></div>`;
+    document.body.appendChild(o);
+    const env = $('.so-env', o), box = $('.so-cards', o), btn = $('.btn', o);
+    const finish = () => { o.remove(); res(); };
+    btn.onclick = finish;
+    const salen = () => {
+      env.classList.add('open'); sfx('reveal'); haptic('medium');
+      cartas.forEach((c, i) => {
+        const d = document.createElement('div'); d.className = 'so-card'; d.style.animationDelay = (reduce ? 0 : i * 0.35) + 's';
+        d.innerHTML = cardHTML(c, { link: false, forceFront: true }); box.appendChild(d);
+        setTimeout(() => { sfx(RAREZA_CLASE[(c.rareza || '').toUpperCase()] === 'sec' ? 'epic' : 'reveal'); haptic('light'); }, reduce ? 0 : 500 + i * 350);
+      });
+      setTimeout(() => { btn.hidden = false; }, reduce ? 0 : 600 + cartas.length * 350);
+    };
+    if (reduce) salen(); else { env.classList.add('shake'); setTimeout(salen, 900); }
+  });
 }
 
 // Desbloqueo de prueba (código 0 + número): marcado aparte para poder borrarlo sin tocar el progreso real
@@ -1265,7 +1302,7 @@ async function boot() {
   try {
     const r = await fetch('/cards.json'); const data = await r.json();
     S.cards = data.cartas; S.cards.forEach(c => S.byNum.set(c.num, c));
-    S.modoPruebas = !!data.modoPruebas; S.crew = data.tripulacion || []; S.mensajeFinal = data.mensajeFinal || null; S.recuerdos = data.recuerdos || [];
+    S.modoPruebas = !!data.modoPruebas; S.crew = data.tripulacion || []; S.mensajeFinal = data.mensajeFinal || null; S.recuerdos = data.recuerdos || []; S.sobresDef = data.sobres || [];
   } catch { root.innerHTML = `<div class="app"><div class="panel"><h2>Error</h2><p>No se pudo cargar la colección. Comprueba la conexión y vuelve a abrir la app.</p></div></div>`; return; }
   startBackground(document.getElementById('bg'));
   loadProgress(); askPersist(); checkLogros(true);
