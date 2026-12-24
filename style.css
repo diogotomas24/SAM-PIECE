@@ -590,31 +590,6 @@ body{background:var(--navy-1)}
 .sheet .st-conquistada{color:var(--gold-2)} .sheet .st-bloqueada{color:#aab4c4}
 .sheet-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 14px}
 
-/* museo 3D (preparado) */
-.museum{position:relative;height:min(62vh,460px);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:20px;
-  background:radial-gradient(70% 55% at 50% 30%,rgba(232,202,133,.22),rgba(6,18,34,0) 70%),linear-gradient(180deg,#0b1d33,#061222)}
-.m-cols{position:absolute;inset:0;display:flex;justify-content:space-between;padding:0 8%;pointer-events:none}
-.m-cols i{width:13%;height:100%;background:linear-gradient(90deg,#0a1a2e,#1f3d5c 45%,#0a1a2e);box-shadow:inset 0 0 0 1px rgba(232,202,133,.25);
-  -webkit-mask:linear-gradient(180deg,#000 85%,transparent);mask:linear-gradient(180deg,#000 85%,transparent)}
-.m-ped{position:relative;width:58%;margin-bottom:16px}
-.m-top{height:26px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#2a2a2a,#050505);box-shadow:0 0 0 3px #B38A42,0 0 30px rgba(232,202,133,.35)}
-.m-base{height:44px;margin:-13px 6% 0;border-radius:0 0 50% 50%/0 0 30% 30%;background:linear-gradient(90deg,#050505,#1c1c1c 50%,#050505);box-shadow:inset 0 -3px 0 #B38A42}
-.m-text{position:relative;text-align:center;max-width:280px;color:#e9dcbc;font-size:15px;line-height:1.35}
-.m-pick{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
-.m-thumb .card{pointer-events:none}
-
-/* diario (preparado) */
-.diary{display:flex;flex-direction:column;gap:14px}
-.d-cover{padding:26px 18px;border-radius:12px;text-align:center;color:#4a3108;font-family:'Caveat',cursive;
-  background:linear-gradient(180deg,#efe1c1,#dcc596);box-shadow:0 0 0 3px #B38A42 inset,0 0 40px rgba(90,60,20,.35) inset,0 14px 30px rgba(0,0,0,.5)}
-.d-cover span{display:block;font-size:24px}
-.d-cover b{display:block;font-size:44px;line-height:1}
-.d-page{padding:18px;border-radius:10px;color:#2b1a08;background:repeating-linear-gradient(180deg,transparent 0 27px,rgba(120,80,30,.15) 27px 28px),linear-gradient(180deg,#f1e5c8,#e6d3a8);
-  box-shadow:0 0 0 1px rgba(90,60,20,.5) inset,0 10px 24px rgba(0,0,0,.45)}
-.d-page h3{margin:0 0 6px;font-family:'Caveat',cursive;font-size:28px}
-.d-page p{margin:6px 0;font-size:17px;line-height:1.55}
-.d-page img{width:100%;border-radius:6px;margin-bottom:10px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
-
 /* ---------- reverso oficial (cartas bloqueadas) ---------- */
 .face.rev{background:none;box-shadow:none}
 .face.rev img{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-select:none;user-select:none}

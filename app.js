@@ -129,8 +129,6 @@ const ICON = {
   album: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="11" height="15" rx="1.6" transform="rotate(-8 8.5 12.5)"/><rect x="9.5" y="3.5" width="11" height="15" rx="1.6" fill="rgba(6,18,34,.85)" transform="rotate(7 15 11)"/><path d="M13.6 8.6l1.2 2.3 2.5.3-1.8 1.7.4 2.5-2.3-1.2-2.2 1.2.4-2.5-1.8-1.7 2.5-.3z" fill="currentColor" stroke="none" transform="rotate(7 15 11)"/></svg>`,
   captain: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z" fill="rgba(232,202,133,.15)"/><path d="M5 21h14"/><circle cx="12" cy="5" r="1.2" fill="currentColor"/><circle cx="3" cy="8" r="1" fill="currentColor"/><circle cx="21" cy="8" r="1" fill="currentColor"/></svg>`,
   map: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/><path d="M5.5 10.5l2 1.5M11 13.5l2-2" stroke-dasharray="1.5 1.5"/></svg>`,
-  museum: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>`,
-  diary: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5z"/><path d="M12 6v14"/><path d="M19 2.5l-3 6" stroke-width="1.4"/></svg>`,
   grid: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="9" rx="1.5"/><rect x="3" y="15" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/></svg>`,
   scan: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg>`,
   user: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>`,
@@ -555,35 +553,6 @@ function showIsla(n) {
   requestAnimationFrame(() => d.classList.add('in'));
   const close = () => { d.classList.remove('in'); setTimeout(() => d.remove(), 300); };
   d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-x]') || e.target.closest('.card')) close(); });
-}
-
-// ---------- museo 3D (preparado) ----------
-function viewMuseo() {
-  const conFigura = S.cards.filter(c => S.unlocked[c.num] && c.modelos?.length);
-  shell('inicio', `
-    <div class="h"><h1 class="gold-text">Museo 3D</h1><a class="btn ghost small" href="#inicio">Volver</a></div>
-    <div class="museum ornate">
-      <div class="m-cols"><i></i><i></i></div>
-      <div class="m-ped"><div class="m-top"></div><div class="m-base"></div></div>
-      <div class="m-text">${conFigura.length ? `${conFigura.length} figura${conFigura.length === 1 ? '' : 's'} en exposición` : 'La sala está preparada. Las figuras llegarán aquí cuando sus cartas tengan modelo 3D.'}</div>
-    </div>
-    ${conFigura.length ? `<div class="m-pick">${conFigura.map(c => `<a href="#figura-${c.num}" class="m-thumb">${cardHTML(c, { link: false })}</a>`).join('')}</div>` : ''}`);
-}
-
-// ---------- diario de recuerdos (preparado) ----------
-function viewDiario() {
-  const R = S.recuerdos || [];
-  shell('inicio', `
-    <div class="h"><h1 class="gold-text">Diario</h1><a class="btn ghost small" href="#inicio">Volver</a></div>
-    <div class="diary">
-      <div class="d-cover"><span>Diario de la</span><b>Tripulación</b></div>
-      ${R.length ? R.map(r => `<article class="d-page">
-        ${r.foto ? `<img src="/${esc(r.foto)}" alt="" loading="lazy">` : ''}
-        <h3>${esc(r.titulo || '')}</h3>${r.fecha ? `<small>${esc(r.fecha)}</small>` : ''}<p>${esc(r.texto || '')}</p>
-        ${r.audio ? `<button class="btn ghost small" data-audio="${esc(r.audio)}">Escuchar</button>` : ''}</article>`).join('')
-      : `<article class="d-page"><h3>Primeras páginas en blanco</h3><p>Aquí irán vuestras anécdotas, fotos, dedicatorias y mensajes de voz. Cada recuerdo será una página de este diario.</p></article>`}
-    </div>`);
-  document.querySelectorAll('[data-audio]').forEach(b => b.onclick = () => { try { new Audio('/' + b.dataset.audio).play(); } catch { } });
 }
 
 // ---------- ampliar con zoom ----------
@@ -1280,8 +1249,6 @@ function route() {
   else if (h === 'rocola') viewRocola();
   else if (h === 'coleccion') viewColeccion();
   else if (h === 'mapa') viewMapa();
-  else if (h === 'museo') viewMuseo();
-  else if (h === 'diario') viewDiario();
   else if (h === 'pruebas') viewPruebas();
   else if (h === 'muestrario') viewMuestrario();
   else if (h === 'diagnostico') viewDiagnostico();
