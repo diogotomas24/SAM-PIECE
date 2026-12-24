@@ -1209,50 +1209,59 @@
   {
    "id": 63,
    "num": "063",
-   "nombre": null,
-   "rareza": null,
+   "nombre": "VittoKing",
+   "rareza": "L",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/063.webp",
    "dedicatoria": null,
    "audio": null,
    "cancion": null,
-   "personajes": [],
+   "personajes": [
+    "Samuel"
+   ],
    "modelos": [],
-   "h": "c02ae1a8eff08b961c119c85ed9b0f4c9a5e603fc032b777a637b34b5a761e2e"
+   "h": "c02ae1a8eff08b961c119c85ed9b0f4c9a5e603fc032b777a637b34b5a761e2e",
+   "miniatura": "images/cartas/063-mini.webp"
   },
   {
    "id": 64,
    "num": "064",
-   "nombre": null,
-   "rareza": null,
+   "nombre": "Sam Corsario",
+   "rareza": "SR",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/064.webp",
    "dedicatoria": null,
    "audio": null,
    "cancion": null,
-   "personajes": [],
+   "personajes": [
+    "Samuel"
+   ],
    "modelos": [],
-   "h": "5fd4bd54f427bbc0f52c5b0f97b3bcdb13fb847b5a6e0b367f57f1444d26a7ff"
+   "h": "5fd4bd54f427bbc0f52c5b0f97b3bcdb13fb847b5a6e0b367f57f1444d26a7ff",
+   "miniatura": "images/cartas/064-mini.webp"
   },
   {
    "id": 65,
    "num": "065",
-   "nombre": null,
-   "rareza": null,
+   "nombre": "Sami",
+   "rareza": "SP",
    "sobre": null,
    "recompensa": null,
    "frase": null,
-   "imagen": null,
+   "imagen": "images/cartas/065.webp",
    "dedicatoria": null,
    "audio": null,
    "cancion": null,
-   "personajes": [],
+   "personajes": [
+    "Samuel"
+   ],
    "modelos": [],
-   "h": "3a0c8c1d0d557d33b9d8b79543974c6ee6f6cad9cc5b86ce9eddf051b8a6ddc4"
+   "h": "3a0c8c1d0d557d33b9d8b79543974c6ee6f6cad9cc5b86ce9eddf051b8a6ddc4",
+   "miniatura": "images/cartas/065-mini.webp"
   },
   {
    "id": 66,
