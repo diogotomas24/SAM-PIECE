@@ -843,7 +843,7 @@ function viewPruebas() {
   $('#tlog').onclick = () => logroToast(LOGROS[0]);
   $('#treset').onclick = async () => {
     if (!(await dialog({ title: 'Reiniciar progreso', body: 'Se borrarán todas las cartas desbloqueadas de este teléfono.', ok: 'Reiniciar', cancel: 'Cancelar' }))) return;
-    S.unlocked = {}; S.logros = {}; saveProgress(); toast('Progreso reiniciado'); viewPruebas();
+    S.unlocked = {}; S.sobres = {}; S.logros = {}; saveProgress(); toast('Progreso reiniciado'); viewPruebas();
   };
 }
 
