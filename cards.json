@@ -295,25 +295,6 @@
    "miniatura": "images/cartas/014-mini.webp"
   },
   {
-   "id": 15,
-   "num": "015",
-   "nombre": "Jairo",
-   "personajes": [
-    "Jairo"
-   ],
-   "rareza": "UC",
-   "sobre": null,
-   "recompensa": null,
-   "frase": null,
-   "imagen": "images/cartas/015.webp",
-   "modelos": [],
-   "h": "645227e744a61da1baf1a7d3ce115a56bba289ab771105360d19679c507c78a8",
-   "dedicatoria": null,
-   "audio": null,
-   "cancion": null,
-   "miniatura": "images/cartas/015-mini.webp"
-  },
-  {
    "id": 16,
    "num": "016",
    "nombre": "Jairo",
