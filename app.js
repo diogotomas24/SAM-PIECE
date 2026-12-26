@@ -1148,8 +1148,9 @@ async function viewDiagnostico() {
 function splash() {
   const s = document.createElement('div'); s.className = 'intro';
   s.innerHTML = `<div class="intro-art"><img src="${ASSETS.intro}" alt="" decoding="async">
-      <span class="lantern"></span><span class="moonglow"></span><span class="seashine"></span><canvas class="sparks"></canvas></div>
-    <div class="intro-ui">
+      <span class="lantern"></span><span class="moonglow"></span><span class="seashine"></span><canvas class="sparks"></canvas>
+      <div class="intro-load"><span class="il-t">CARGANDO…</span><div class="il-bar"><i></i></div><span class="il-p">0%</span></div></div>
+    <div class="intro-ui loading">
       <button class="btn intro-go">Comenzar mi aventura</button>
       <div class="intro-row"><button class="intro-sea" aria-label="Sonido del mar">${ICON.soundOff}<span>Sonido del mar</span></button>
         <label class="intro-skip"><input type="checkbox" id="noint"> No mostrar la intro al abrir</label></div>
@@ -1166,6 +1167,12 @@ function splash() {
       ctx.beginPath(); ctx.moveTo(x - r * 2, y); ctx.lineTo(x, y + r * .4); ctx.lineTo(x + r * 2, y); ctx.lineTo(x, y - r * .4); ctx.fill(); }
     ctx.globalAlpha = 1; raf = requestAnimationFrame(loop); };
   $('img', s).addEventListener('load', size); size(); raf = requestAnimationFrame(loop);
+  // barra de carga animada (la de la imagen está tapada)
+  const fill = $('.il-bar i', s), pct = $('.il-p', s), ui = $('.intro-ui', s); const t0 = performance.now(), dur = 2600;
+  const prog = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 2.2), v = Math.round(e * 100);
+    fill.style.width = v + '%'; pct.textContent = v + '%';
+    if (k < 1) requestAnimationFrame(prog); else { ui.classList.remove('loading'); $('.il-t', s).textContent = 'LISTO'; } };
+  requestAnimationFrame(prog);
   // sonido del mar (opcional)
   let sea = null;
   $('.intro-sea', s).onclick = e => { e.stopPropagation(); unlockAudio();
