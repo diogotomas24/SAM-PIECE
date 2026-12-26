@@ -363,7 +363,7 @@ function viewFicha(num) {
           <h2>RECOMPENSA</h2>
           <div class="rule"></div>
           <div class="name">${esc(c.nombre || 'Carta ' + c.num)}</div>
-          <div class="bounty"><span class="coin">S</span>${c.recompensa ? esc(Number(c.recompensa).toLocaleString('es-ES')) : '¿?.???.???'}</div>
+          ${c.recompensa ? `<div class="bounty"><span class="coin">S</span>${esc(Number(c.recompensa).toLocaleString('es-ES'))}</div>` : ''}
           <dl><dt>Rareza</dt><dd>${esc(rarezaNombre(c) || 'Por definir')}</dd>
           <dt>Número</dt><dd>${c.num}/${totalTxt()}</dd>
           <dt>Personajes</dt><dd>${who.length ? esc(who.join(', ')) : 'Por definir'}</dd>
