@@ -11,7 +11,7 @@
 }
 @property --spin{syntax:'<angle>';inherits:false;initial-value:0deg}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;min-height:100%;background:var(--navy-0);color:var(--white);font-family:var(--ui);font-size:17px;letter-spacing:.02em}
+html,body{margin:0;min-height:100%;touch-action:pan-x pan-y;background:var(--navy-0);color:var(--white);font-family:var(--ui);font-size:17px;letter-spacing:.02em}
 body{overflow-x:hidden}
 #bg{position:fixed;inset:0;z-index:0;pointer-events:none}
 #root{position:relative;z-index:1}
@@ -666,3 +666,6 @@ body{background:var(--navy-1)}
 
 /* en la apertura del sobre las cartas se ven con sus colores reales (sin brillo holográfico) */
 .so-card .front .holo,.so-card .front .glare{display:none !important}
+
+/* sin zoom con dos dedos ni doble toque (molestaba al jugar) */
+html,body,*{touch-action:manipulation}
