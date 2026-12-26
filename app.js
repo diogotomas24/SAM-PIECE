@@ -52,19 +52,6 @@ function saveProgress() {
 async function askPersist() {
   try { if (navigator.storage?.persist) S.persisted = (await navigator.storage.persisted()) || (await navigator.storage.persist()); } catch { }
 }
-// Copia de seguridad: los códigos de los sobres abiertos (se validan al importar)
-const exportBackup = () => 'SAMPIECE2:' + Object.values(S.sobres).map(x => x.c.slice(3)).sort().join('.');
-async function importBackup(text) {
-  const codes = (text.match(/[a-z0-9]{10}/gi) || []).map(c => 'sp-' + c.toLowerCase());
-  let added = 0, bad = 0;
-  for (const code of codes) {
-    const def = await sobreForCode(code);
-    if (!def) { bad++; continue; }
-    if (!S.sobres[def.n]) { unlockSobre(def.n, code); added++; }
-  }
-  if (added) saveProgress();
-  return { added, bad, total: codes.length };
-}
 
 // SHA-256 (WebCrypto en https; respaldo propio por si acaso)
 async function sha256(str) {
@@ -681,23 +668,8 @@ function viewPerfil() {
       return `<div class="medal${ok ? ' ok' : ''}"><div class="m-ico">${ok || !l.secreto ? MEDAL_ICO[l.ico] : '?'}</div>
         <b>${ok || !l.secreto ? esc(l.t) : 'Logro secreto'}</b><span>${ok || !l.secreto ? esc(l.d) : 'Sigue explorando…'}</span></div>`;
     }).join('')}</div></div>
-    <div class="panel"><h2>Copia de seguridad</h2>
-      <p>Guarda este texto (por ejemplo, en Notas). Si cambias de móvil, pégalo abajo para recuperar tus cartas. También puedes volver a escanearlas.</p>
-      <textarea id="bk" readonly>${n ? esc(exportBackup()) : 'Aún no tienes cartas.'}</textarea>
-      <div class="row" style="margin-top:8px"><button class="btn small" id="bcopy"${n ? '' : ' disabled'}>Copiar</button></div>
-      <h2 style="margin-top:16px">Recuperar colección</h2>
-      <textarea id="bi" placeholder="Pega aquí tu copia SAMPIECE1:…"></textarea>
-      <div class="row" style="margin-top:8px"><button class="btn ghost small" id="bimp">Recuperar</button></div><div class="msg" id="bmsg"></div></div>
     <p class="muted" style="text-align:center;font-size:14px">SAM PIECE · v${VERSION}</p>`);
   $('#btreasure')?.addEventListener('click', () => showTreasure());
-  $('#bcopy').onclick = async () => { try { await navigator.clipboard.writeText(exportBackup()); toast('Copia guardada en el portapapeles'); } catch { $('#bk').select(); toast('Selecciona y copia el texto'); } };
-  $('#bimp').onclick = async () => {
-    const m = $('#bmsg'); const r = await importBackup($('#bi').value);
-    if (!r.total) { m.className = 'msg bad'; m.textContent = 'No se encontró ninguna copia en el texto.'; return; }
-    checkLogros(true);
-    m.className = 'msg ok'; m.textContent = `${r.added} carta${r.added === 1 ? '' : 's'} recuperada${r.added === 1 ? '' : 's'}${r.bad ? ` · ${r.bad} código${r.bad === 1 ? '' : 's'} no válido${r.bad === 1 ? '' : 's'}` : ''}.`;
-    $('#cnt').textContent = `${count()}/${S.cards.length}`;
-  };
 }
 
 // ---------- títulos y logros ----------
