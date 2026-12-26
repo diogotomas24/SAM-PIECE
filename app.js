@@ -688,9 +688,36 @@ function showTreasure() {
   return new Promise(res => {
     const o = document.createElement('div'); o.className = 'celebrate treasure';
     o.innerHTML = `<div class="cel-in">
-      <div class="chest"><div class="glow"></div><div class="lid"></div><div class="box"><i class="lock"></i></div></div>
+      <div class="chest"><div class="glow"></div><svg viewBox="0 0 220 170" aria-hidden="true">
+        <defs>
+          <linearGradient id="tw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6130"/><stop offset="1" stop-color="#4f2c0f"/></linearGradient>
+          <linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset=".5" stop-color="#d9a33c"/><stop offset="1" stop-color="#8a5a12"/></linearGradient>
+          <linearGradient id="ti" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a2a33"/><stop offset=".5" stop-color="#6a6a78"/><stop offset="1" stop-color="#23232a"/></linearGradient>
+          <radialGradient id="tc" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff8d0"/><stop offset=".6" stop-color="#e0a92e"/><stop offset="1" stop-color="#9a6410"/></radialGradient>
+        </defs>
+        <g class="coins">
+          <circle cx="62" cy="62" r="9" fill="url(#tc)"/><circle cx="82" cy="54" r="9" fill="url(#tc)"/><circle cx="104" cy="58" r="9" fill="url(#tc)"/>
+          <circle cx="126" cy="52" r="9" fill="url(#tc)"/><circle cx="148" cy="60" r="9" fill="url(#tc)"/><circle cx="168" cy="64" r="9" fill="url(#tc)"/>
+          <circle cx="92" cy="68" r="9" fill="url(#tc)"/><circle cx="138" cy="70" r="9" fill="url(#tc)"/>
+        </g>
+        <rect x="18" y="70" width="184" height="92" rx="8" fill="url(#tw)" stroke="#c8962e" stroke-width="3"/>
+        <path d="M58 72V160M98 72V160M122 72V160M162 72V160" stroke="rgba(0,0,0,.32)" stroke-width="2"/>
+        <rect x="18" y="108" width="184" height="10" fill="url(#ti)" stroke="#c8962e" stroke-width="1.5"/>
+        <rect x="18" y="70" width="18" height="92" fill="url(#ti)" stroke="#c8962e" stroke-width="1.5"/>
+        <rect x="184" y="70" width="18" height="92" fill="url(#ti)" stroke="#c8962e" stroke-width="1.5"/>
+        <g fill="#d9a33c"><circle cx="27" cy="80" r="2.5"/><circle cx="27" cy="152" r="2.5"/><circle cx="193" cy="80" r="2.5"/><circle cx="193" cy="152" r="2.5"/></g>
+        <g class="lid">
+          <path d="M18 74Q18 22 110 22Q202 22 202 74Z" fill="url(#tw)" stroke="#c8962e" stroke-width="3"/>
+          <path d="M58 26V72M110 22V72M162 26V72" stroke="rgba(0,0,0,.3)" stroke-width="2"/>
+          <path d="M22 70Q22 30 110 26Q198 30 198 70" fill="none" stroke="#f0c25a" stroke-width="2" opacity=".6"/>
+          <rect x="16" y="62" width="188" height="12" fill="url(#ti)" stroke="#c8962e" stroke-width="1.5"/>
+          <g fill="#d9a33c"><circle cx="27" cy="68" r="2.5"/><circle cx="193" cy="68" r="2.5"/></g>
+        </g>
+        <rect x="93" y="98" width="34" height="38" rx="6" fill="url(#tg)" stroke="#7a4c0c" stroke-width="2"/>
+        <circle cx="110" cy="112" r="4.5" fill="#2a1a06"/><rect x="108" y="112" width="4" height="12" rx="1" fill="#2a1a06"/>
+      </svg></div>
       <div class="cel-k">TESORO FINAL</div><div class="cel-t gold-text emboss">¡COLECCIÓN COMPLETA!</div>
-      <div class="final-msg">${S.mensajeFinal ? esc(S.mensajeFinal).replace(/\n/g, '<br>') : 'Samuel: has reunido a toda tu tripulación. Este tesoro guarda un mensaje de todos nosotros: gracias por cada carta, por cada sobre y por cada partido. Te hemos dejado un regalo más: SAM ROYALE ya está desbloqueado. ¡Entra y demuestra quién manda en la arena!'}</div>
+      <div class="final-msg">${S.mensajeFinal ? esc(S.mensajeFinal).replace(/\n/g, '<br>') : 'Samuel: no todo acaba aquí. Demuestra que por fin se te da bien algún juego. Te dejo SAM ROYALE desbloqueado: entra y enséñales quién manda en la arena.'}</div>
       <button class="sr-btn" id="srbtn" aria-label="Jugar a Sam Royale"><img src="/assets/sam-royale/logo.webp" alt="Sam Royale"><span>JUGAR</span></button>
       <button class="btn">Cerrar</button></div>`;
     document.body.appendChild(o); sfx('build');
