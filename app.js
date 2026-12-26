@@ -690,10 +690,12 @@ function showTreasure() {
     o.innerHTML = `<div class="cel-in">
       <div class="chest"><div class="glow"></div><div class="lid"></div><div class="box"><i class="lock"></i></div></div>
       <div class="cel-k">TESORO FINAL</div><div class="cel-t gold-text emboss">¡COLECCIÓN COMPLETA!</div>
-      <div class="final-msg">${S.mensajeFinal ? esc(S.mensajeFinal).replace(/\n/g, '<br>') : 'Samuel: has reunido a toda tu tripulación. Este tesoro guarda un mensaje de todos nosotros… (pendiente de escribir)'}</div>
+      <div class="final-msg">${S.mensajeFinal ? esc(S.mensajeFinal).replace(/\n/g, '<br>') : 'Samuel: has reunido a toda tu tripulación. Este tesoro guarda un mensaje de todos nosotros: gracias por cada carta, por cada sobre y por cada partido. Te hemos dejado un regalo más: SAM ROYALE ya está desbloqueado. ¡Entra y demuestra quién manda en la arena!'}</div>
+      <button class="sr-btn" id="srbtn" aria-label="Jugar a Sam Royale"><img src="/assets/sam-royale/logo.png" alt="Sam Royale"><span>JUGAR</span></button>
       <button class="btn">Cerrar</button></div>`;
     document.body.appendChild(o); sfx('build');
     setTimeout(() => { o.classList.add('open'); sfx('epic'); haptic('heavy'); o._stop = confettiOverlay(o, true); }, 1300);
+    $('#srbtn', o).onclick = () => { sfx('tap'); haptic(); samRoyaleTap(); };
     $('.btn', o).onclick = () => { o._stop?.(); o.remove(); res(); };
   });
 }
