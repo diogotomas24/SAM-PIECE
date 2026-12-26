@@ -839,30 +839,38 @@ async function abrirSobre(def, code) {
   go('mapa');
 }
 
-// Animación del sobre: se rasga, salen sus cartas una a una
+// Animación del sobre (estilo FIFA): se rasga la carátula y las cartas salen una a una a pantalla
 function openSobre(n, cartas) {
   return new Promise(res => {
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const port = S.sobresDef.find(x => x.n === n)?.portada;
     const o = document.createElement('div'); o.className = 'sobre-open';
     o.innerHTML = `<div class="so-in">
       <div class="so-k">SOBRE ${n}</div>
-      <div class="so-env"><div class="so-flap"></div><div class="so-seal"></div></div>
-      <div class="so-cards"></div>
+      <div class="so-env"${port ? ` style="background-image:url('${port}')"` : ''}></div>
+      <div class="so-stage"></div>
+      <p class="so-hint">Toca para rasgar el sobre</p>
       <button class="btn so-btn" hidden>Continuar</button></div>`;
     document.body.appendChild(o);
-    const env = $('.so-env', o), box = $('.so-cards', o), btn = $('.btn', o);
+    const env = $('.so-env', o), stage = $('.so-stage', o), hint = $('.so-hint', o), btn = $('.btn', o);
+    let estado = 0, i = 0;
     const finish = () => { o.remove(); res(); };
     btn.onclick = finish;
-    const salen = () => {
-      env.classList.add('open'); sfx('reveal'); haptic('medium');
-      cartas.forEach((c, i) => {
-        const d = document.createElement('div'); d.className = 'so-card'; d.style.animationDelay = (reduce ? 0 : i * 0.35) + 's';
-        d.innerHTML = cardHTML(c, { link: false, forceFront: true }); box.appendChild(d);
-        setTimeout(() => { sfx(RAREZA_CLASE[(c.rareza || '').toUpperCase()] === 'sec' ? 'epic' : 'reveal'); haptic('light'); }, reduce ? 0 : 500 + i * 350);
-      });
-      setTimeout(() => { btn.hidden = false; }, reduce ? 0 : 600 + cartas.length * 350);
+    const siguiente = () => {
+      if (i >= cartas.length) { hint.hidden = true; btn.hidden = false; return; }
+      const c = cartas[i++];
+      stage.innerHTML = `<div class="so-card">${cardHTML(c, { link: false, forceFront: true })}</div>`;
+      sfx(RAREZA_CLASE[(c.rareza || '').toUpperCase()] === 'sec' ? 'epic' : 'reveal'); haptic('light');
+      hint.textContent = i < cartas.length ? `Carta ${i} de ${cartas.length} · toca para la siguiente` : `Carta ${i} de ${cartas.length}`;
     };
-    if (reduce) salen(); else { env.classList.add('shake'); setTimeout(salen, 900); }
+    o.addEventListener('click', e => {
+      if (e.target.closest('.so-btn')) return;
+      if (estado === 0) {
+        estado = 1; env.classList.add('open'); sfx('reveal'); haptic('medium');
+        setTimeout(siguiente, reduce ? 0 : 450);
+      } else if (estado === 1) siguiente();
+    });
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) env.classList.add('open');
   });
 }
 

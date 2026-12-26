@@ -1233,51 +1233,63 @@
  "sobres": [
   {
    "n": 1,
-   "h": "ae97beb1d275346fca792c19e539943fd36dbd49fd565b390e6f9ad73229f903"
+   "h": "ae97beb1d275346fca792c19e539943fd36dbd49fd565b390e6f9ad73229f903",
+   "portada": "assets/sobres/portada-1.webp"
   },
   {
    "n": 2,
-   "h": "668c2f59bf7e1e5855954ef52d8b86e60c963dfc212571047ce613c1ef9d0050"
+   "h": "668c2f59bf7e1e5855954ef52d8b86e60c963dfc212571047ce613c1ef9d0050",
+   "portada": "assets/sobres/portada-2.webp"
   },
   {
    "n": 3,
-   "h": "ae8b3869eb220c1c57c1f8844373c9f39e246fb0baa8cc6847159b2bc3b05d16"
+   "h": "ae8b3869eb220c1c57c1f8844373c9f39e246fb0baa8cc6847159b2bc3b05d16",
+   "portada": "assets/sobres/portada-3.webp"
   },
   {
    "n": 4,
-   "h": "deef0586499c59bd6c7f795a314a0c732430f88cd0d7925579c6f02bcc22c806"
+   "h": "deef0586499c59bd6c7f795a314a0c732430f88cd0d7925579c6f02bcc22c806",
+   "portada": "assets/sobres/portada-4.webp"
   },
   {
    "n": 5,
-   "h": "4148c65996fc5f2de16086a1ab0cdc5a52223a03ff401972748b26e786e26efd"
+   "h": "4148c65996fc5f2de16086a1ab0cdc5a52223a03ff401972748b26e786e26efd",
+   "portada": "assets/sobres/portada-1.webp"
   },
   {
    "n": 6,
-   "h": "d55fd0c46e24a3d5a8875b3a6cc0e11e6c2f5b1bd94ef8109b0dd8590f5ac183"
+   "h": "d55fd0c46e24a3d5a8875b3a6cc0e11e6c2f5b1bd94ef8109b0dd8590f5ac183",
+   "portada": "assets/sobres/portada-2.webp"
   },
   {
    "n": 7,
-   "h": "c046daf9c65903c5ca864d9f245e05f8d8fe1cc99229e3a01633d072dd246e26"
+   "h": "c046daf9c65903c5ca864d9f245e05f8d8fe1cc99229e3a01633d072dd246e26",
+   "portada": "assets/sobres/portada-3.webp"
   },
   {
    "n": 8,
-   "h": "608ffc753c6ae136e7498fccd4c577465ea776e9217cfaa61673ee3b4cf37893"
+   "h": "608ffc753c6ae136e7498fccd4c577465ea776e9217cfaa61673ee3b4cf37893",
+   "portada": "assets/sobres/portada-4.webp"
   },
   {
    "n": 9,
-   "h": "7fbf885e5653142eab87e13f3e9c65918f4d4daabc7d0f725645b4cca70677e3"
+   "h": "7fbf885e5653142eab87e13f3e9c65918f4d4daabc7d0f725645b4cca70677e3",
+   "portada": "assets/sobres/portada-1.webp"
   },
   {
    "n": 10,
-   "h": "e2ec9356e201c740ad229751d909db662cd1ef38fb81570968d9a474dcad9283"
+   "h": "e2ec9356e201c740ad229751d909db662cd1ef38fb81570968d9a474dcad9283",
+   "portada": "assets/sobres/portada-2.webp"
   },
   {
    "n": 11,
-   "h": "ad06a0c0e4e9a106e1064893cc4e8b140eb77bdcd2a5b839e4b81904df47ce11"
+   "h": "ad06a0c0e4e9a106e1064893cc4e8b140eb77bdcd2a5b839e4b81904df47ce11",
+   "portada": "assets/sobres/portada-3.webp"
   },
   {
    "n": 12,
-   "h": "877737582d8f00a757892d200822572c76d02341cf72bb3f964faf1ab2c1ac02"
+   "h": "877737582d8f00a757892d200822572c76d02341cf72bb3f964faf1ab2c1ac02",
+   "portada": "assets/sobres/portada-4.webp"
   }
  ]
 }
