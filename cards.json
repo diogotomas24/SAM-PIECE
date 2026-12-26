@@ -40,7 +40,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/001-mini.webp"
   },
   {
@@ -58,7 +57,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/002-mini.webp"
   },
   {
@@ -76,7 +74,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/003-mini.webp"
   },
   {
@@ -94,7 +91,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/004-mini.webp"
   },
   {
@@ -112,7 +108,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/005-mini.webp",
    "reverso": "roja"
   },
@@ -131,7 +126,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/006-mini.webp"
   },
   {
@@ -149,7 +143,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/007-mini.webp"
   },
   {
@@ -163,7 +156,6 @@
    "imagen": "images/cartas/008.webp",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "personajes": [
     "Samuel"
    ],
@@ -181,7 +173,6 @@
    "imagen": "images/cartas/009.webp",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "personajes": [
     "Samuel"
    ],
@@ -199,7 +190,6 @@
    "imagen": "images/cartas/010.webp",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "personajes": [
     "Samuel"
    ],
@@ -218,7 +208,6 @@
    "imagen": "images/cartas/011.webp",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "personajes": [
     "Samuel"
    ],
@@ -236,7 +225,6 @@
    "imagen": "images/cartas/012.webp",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "personajes": [
     "Samuel"
    ],
@@ -259,11 +247,6 @@
    "miniatura": "images/cartas/013-mini.webp",
    "dedicatoria": null,
    "audio": null,
-   "cancion": {
-    "titulo": "ESPECIAL BB",
-    "artista": "La Pantera",
-    "spotify": "https://open.spotify.com/track/5VgNVL7mBhkhAHKd19AzPA"
-   },
    "reverso": "roja"
   },
   {
@@ -281,7 +264,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/014-mini.webp"
   },
   {
@@ -299,7 +281,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/015-mini.webp"
   },
   {
@@ -313,7 +294,6 @@
    "imagen": "images/cartas/016.webp",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "personajes": [
     "Diogo"
    ],
@@ -335,7 +315,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/017-mini.webp"
   },
   {
@@ -353,7 +332,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/018-mini.webp"
   },
   {
@@ -367,7 +345,6 @@
    "imagen": "images/cartas/019.webp",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "personajes": [
     "Sergio Soguero"
    ],
@@ -385,7 +362,6 @@
    "imagen": "images/cartas/020.webp",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "personajes": [
     "Sergio Soguero"
    ],
@@ -403,7 +379,6 @@
    "imagen": "images/cartas/021.webp",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "personajes": [
     "Sergio Soguero"
    ],
@@ -425,7 +400,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/022-mini.webp"
   },
   {
@@ -443,7 +417,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/023-mini.webp"
   },
   {
@@ -461,7 +434,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/024-mini.webp"
   },
   {
@@ -479,7 +451,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/025-mini.webp"
   },
   {
@@ -497,7 +468,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/026-mini.webp"
   },
   {
@@ -515,7 +485,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/027-mini.webp"
   },
   {
@@ -533,7 +502,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/028-mini.webp"
   },
   {
@@ -551,7 +519,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/029-mini.webp"
   },
   {
@@ -569,7 +536,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/030-mini.webp"
   },
   {
@@ -587,7 +553,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/031-mini.webp"
   },
   {
@@ -605,7 +570,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/032-mini.webp"
   },
   {
@@ -623,7 +587,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/033-mini.webp"
   },
   {
@@ -641,7 +604,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/034-mini.webp"
   },
   {
@@ -659,7 +621,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/035-mini.webp"
   },
   {
@@ -677,7 +638,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/036-mini.webp"
   },
   {
@@ -695,7 +655,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/037-mini.webp"
   },
   {
@@ -713,7 +672,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/038-mini.webp"
   },
   {
@@ -731,7 +689,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/039-mini.webp"
   },
   {
@@ -749,7 +706,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/040-mini.webp"
   },
   {
@@ -767,7 +723,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/041-mini.webp"
   },
   {
@@ -785,7 +740,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/042-mini.webp"
   },
   {
@@ -803,7 +757,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/043-mini.webp"
   },
   {
@@ -821,7 +774,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/044-mini.webp"
   },
   {
@@ -839,7 +791,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/045-mini.webp"
   },
   {
@@ -857,7 +808,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/046-mini.webp"
   },
   {
@@ -875,7 +825,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/047-mini.webp"
   },
   {
@@ -893,7 +842,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/048-mini.webp"
   },
   {
@@ -911,7 +859,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/049-mini.webp"
   },
   {
@@ -929,7 +876,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/050-mini.webp"
   },
   {
@@ -947,7 +893,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/051-mini.webp"
   },
   {
@@ -965,7 +910,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/052-mini.webp"
   },
   {
@@ -983,7 +927,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/053-mini.webp"
   },
   {
@@ -1001,7 +944,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/054-mini.webp"
   },
   {
@@ -1019,7 +961,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/055-mini.webp"
   },
   {
@@ -1037,7 +978,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/056-mini.webp"
   },
   {
@@ -1051,7 +991,6 @@
    "imagen": "images/cartas/057.webp",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "personajes": [
     "Estela"
    ],
@@ -1069,7 +1008,6 @@
    "imagen": "images/cartas/058.webp",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "personajes": [
     "Estela"
    ],
@@ -1089,7 +1027,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/059-mini.webp"
   },
   {
@@ -1105,7 +1042,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/060-mini.webp",
    "reverso": "roja"
   },
@@ -1124,7 +1060,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/061-mini.webp"
   },
   {
@@ -1142,7 +1077,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/062-mini.webp"
   },
   {
@@ -1160,7 +1094,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/063-mini.webp",
    "reverso": "roja"
   },
@@ -1179,7 +1112,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/064-mini.webp"
   },
   {
@@ -1197,7 +1129,6 @@
    "modelos": [],
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "miniatura": "images/cartas/065-mini.webp"
   },
   {
@@ -1211,7 +1142,6 @@
    "imagen": "images/cartas/066.webp",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "personajes": [
     "Sam & Vitto & Billy"
    ],
@@ -1229,7 +1159,6 @@
    "imagen": "images/cartas/067.webp",
    "dedicatoria": null,
    "audio": null,
-   "cancion": null,
    "personajes": [],
    "modelos": [],
    "miniatura": "images/cartas/067-mini.webp"

@@ -224,7 +224,7 @@ function backHTML() {
 function shell(active, inner) {
   root.innerHTML = `<div class="app">
     <div class="top"><a class="brand" href="#inicio"><img class="brand-em" src="${ASSETS.emblema}" alt=""><span class="bt"><span class="bl"><span class="gold-text">SAM PIECE</span><small>3D</small></span><em>EDICIÓN PRIVADA · 001/001</em></span></a>
-      <div class="top-r"><a class="icon-btn" href="#rocola" aria-label="Rocola">${ICON.music}</a><button class="icon-btn" id="snd" aria-label="Sonido">${isSoundOn() ? ICON.soundOn : ICON.soundOff}</button><div class="pill" id="cnt">${count()}/${S.cards.length}</div></div></div>
+      <div class="top-r"><button class="icon-btn" id="snd" aria-label="Sonido">${isSoundOn() ? ICON.soundOn : ICON.soundOff}</button><div class="pill" id="cnt">${count()}/${S.cards.length}</div></div></div>
     <div id="view" class="fade-in">${inner}</div></div>
     <nav class="nav"><div class="nav-in">
       <a href="#inicio" class="${active === 'inicio' ? 'on' : ''}">${ICON.home}<span>Inicio</span></a>
@@ -359,8 +359,7 @@ function viewFicha(num) {
           ${c.imagen ? `<button class="tool" id="bzoom">${ICON.zoom}<span>Ampliar</span></button><button class="tool" id="bsave">${ICON.save}<span>Guardar</span></button>` : ''}
           <button class="tool" id="bflip">${ICON.flip}<span>Mensaje</span></button>
           ${c.audio ? `<button class="tool" id="baudio">${ICON.play}<span>Nota de voz</span></button>` : ''}
-        </div>
-        ${c.cancion ? `<div class="panel song-panel"><h2>${ICON.music} Banda sonora${c.cancion.spotify ? '<span class="tap-hint">Dale al play ▸</span>' : ''}</h2>${songPlayer(c)}<a class="rocola-link" href="#rocola">Abrir la rocola</a></div>` : ''}` : ''}</div>
+        </div>` : ''}</div>
       <div>
         ${u ? `<div class="poster">
           <div class="kicker">TRIPULACIÓN SAM PIECE</div>
@@ -402,85 +401,6 @@ function viewFicha(num) {
   $('#bsave')?.addEventListener('click', () => shareCard(c));
   $('#baudio')?.addEventListener('click', () => { try { new Audio('/' + c.audio).play(); } catch { toast('No se pudo reproducir'); } });
   if (u) sfx('shimmer');
-  bindSongs({ autoplay: u ? c : null });
-}
-
-// ---------- canciones ----------
-const spotifyId = url => (url || '').match(/track[/:]([A-Za-z0-9]{10,})/)?.[1] || null;
-const player = new Audio(); player.preload = 'none';
-let playingNum = null;
-player.addEventListener('ended', () => { playingNum = null; syncSongButtons(); });
-player.addEventListener('timeupdate', () => { document.querySelectorAll(`.fplay[data-num="${playingNum}"] .fbar i`).forEach(i => i.style.width = (player.currentTime / (player.duration || 1) * 100) + '%'); });
-function playFile(c) {
-  if (playingNum === c.num && !player.paused) { player.pause(); syncSongButtons(); return; }
-  if (playingNum !== c.num) { player.src = '/' + c.cancion.archivo.replace(/^\//, ''); playingNum = c.num; }
-  player.play().catch(() => { }); syncSongButtons();
-}
-function syncSongButtons() {
-  document.querySelectorAll('.fplay').forEach(b => { const on = b.dataset.num === playingNum && !player.paused; b.classList.toggle('on', on); $('.fbtn', b).innerHTML = on ? ICON.pause : ICON.play; });
-}
-const songMeta = c => [c.cancion.titulo, c.cancion.artista].filter(Boolean).join(' · ');
-function songPlayer(c) {
-  const k = c.cancion; if (!k) return '';
-  const id = spotifyId(k.spotify);
-  if (id) return `<div class="spot"><div class="spot-mount" data-id="${id}"><iframe src="https://open.spotify.com/embed/track/${id}?utm_source=generator&theme=0" height="152" loading="lazy" frameborder="0"
-      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="${esc(songMeta(c) || 'Canción')}"></iframe></div></div>
-    <a class="spot-open" href="https://open.spotify.com/track/${id}" target="_blank" rel="noopener">Abrir en Spotify</a>`;
-  if (k.archivo) return `<button class="fplay" data-num="${c.num}"><span class="fbtn">${ICON.play}</span><span class="fmeta"><b>${esc(k.titulo || 'Canción de la carta')}</b><small>${esc(k.artista || '')}</small><span class="fbar"><i></i></span></span></button>`;
-  return '';
-}
-// Spotify: API oficial del reproductor integrado, para poder darle a play y pararlo
-let spotApiP = null; const spotCtrls = new Set();
-function spotifyApi() {
-  if (!spotApiP) spotApiP = new Promise((res, rej) => {
-    window.onSpotifyIframeApiReady = api => res(api);
-    const s = document.createElement('script'); s.src = 'https://open.spotify.com/embed/iframe-api/v1'; s.async = true;
-    s.onerror = () => { spotApiP = null; rej(new Error('spotify')); }; document.head.appendChild(s);
-  });
-  return spotApiP;
-}
-async function mountSpotify(el, autoplay) {
-  try {
-    const api = await spotifyApi(); if (!el.isConnected) return;
-    const holder = document.createElement('div'); el.replaceChildren(holder);
-    api.createController(holder, { uri: 'spotify:track:' + el.dataset.id, width: '100%', height: 152 }, ctrl => {
-      if (!el.isConnected) { try { ctrl.destroy(); } catch { } return; }
-      spotCtrls.add(ctrl);
-      if (autoplay) { ctrl.addListener('ready', () => { try { ctrl.play(); } catch { } }); }
-    });
-  } catch { /* se queda el reproductor normal */ }
-}
-function stopMusic() {
-  try { player.pause(); } catch { } playingNum = null;
-  for (const c of spotCtrls) { try { c.pause(); c.destroy(); } catch { } }
-  spotCtrls.clear(); syncSongButtons();
-}
-// iPhone: el primer toque "desbloquea" el reproductor para que luego pueda sonar solo
-const SILENCIO = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
-document.addEventListener('pointerdown', () => { if (player.src) return; player.src = SILENCIO; player.play().then(() => player.pause()).catch(() => { }); }, { once: true });
-function bindSongs({ autoplay = null } = {}) {
-  document.querySelectorAll('.fplay').forEach(b => b.onclick = () => { const c = S.byNum.get(b.dataset.num); if (c) playFile(c); });
-  document.querySelectorAll('.song-panel .spot-mount').forEach(el => mountSpotify(el, !!autoplay));
-  if (autoplay?.cancion?.archivo) { if (playingNum !== autoplay.num || player.paused) playFile(autoplay); }
-  syncSongButtons();
-}
-function viewRocola() {
-  const withSong = S.cards.filter(c => c.cancion);
-  const mine = withSong.filter(c => S.unlocked[c.num]);
-  shell('coleccion', `
-    <div class="h"><h1 class="gold-text">Rocola</h1><span class="sub">${mine.length}/${withSong.length || S.cards.length} canciones</span></div>
-    <p class="muted" style="margin-top:-6px">Cada carta trae su canción. Desbloquéalas para llenar la rocola del barco.</p>
-    <div class="jukebox">${S.cards.map(c => {
-      const u = S.unlocked[c.num];
-      if (!u || !c.cancion) return `<div class="track locked"><span class="tn">${c.num}</span><span class="tt"><b>${u ? esc(c.nombre || 'Carta ' + c.num) : '???'}</b><small>${u ? 'Canción por elegir' : 'Canción bloqueada'}</small></span></div>`;
-      return `<details class="track"><summary><span class="tn">${c.num}</span>
-        <span class="tthumb">${c.miniatura || c.imagen ? `<img src="/${esc(c.miniatura || c.imagen)}" alt="">` : ''}</span>
-        <span class="tt"><b>${esc(c.cancion.titulo || c.nombre || 'Carta ' + c.num)}</b><small>${esc(c.cancion.artista || c.nombre || '')}</small></span></summary>
-        <div class="tbody">${songPlayer(c)}</div></details>`;
-    }).join('')}</div>`);
-  bindSongs();
-  // carga el reproductor solo al abrir cada canción
-  document.querySelectorAll('details.track').forEach(d => d.addEventListener('toggle', () => { if (d.open) { sfx('tap'); const m = $('.spot-mount', d); if (m && !m.dataset.on) { m.dataset.on = 1; mountSpotify(m, true); } } }));
 }
 
 // ---------- inicio ----------
@@ -923,7 +843,6 @@ function playUnlock(card, tierKey, { preview = false } = {}) {
       if (T.shake && !reduce) { o.classList.add('shake'); setTimeout(() => o.classList.remove('shake'), 500); }
       if (T.gold) setTimeout(() => burst(T.parts / 2), 450);
       $('.label', o).classList.add('show'); $('.actions', o).classList.add('show');
-      if (!preview && card.cancion?.archivo) setTimeout(() => playFile(card), T.gold ? 900 : 500);
     };
     const frame = t => {
       const dt = Math.min(t - last, 50); last = t;
@@ -1252,7 +1171,7 @@ function go(h) { if (location.hash.slice(1) === h) route(); else location.hash =
 let lastRoute = null;
 function route() {
   const h = location.hash.slice(1);
-  if (h !== lastRoute) { if (h !== 'carta-' + playingNum) stopMusic(); lastRoute = h; }
+  if (h !== lastRoute) lastRoute = h;
   if (scanner && h !== 'escaner') scanner.close();
   if (/^sp-[a-z0-9]{10}$/i.test(h)) { try { history.replaceState(null, '', '#coleccion'); } catch { } viewColeccion(); handleCode(h.toLowerCase()); return; }
   if (!h.startsWith('figura-') && h !== 'grupo') closeViewer();
@@ -1268,7 +1187,6 @@ function route() {
   else if (h === 'escaner') viewEscaner();
   else if (h === 'perfil') viewPerfil();
   else if (h === 'tripulacion') viewTripulacion();
-  else if (h === 'rocola') viewRocola();
   else if (h === 'coleccion') viewColeccion();
   else if (h === 'mapa') viewMapa();
   else if (h === 'pruebas') viewPruebas();
