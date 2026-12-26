@@ -669,3 +669,6 @@ body{background:var(--navy-1)}
 
 /* sin zoom con dos dedos ni doble toque (molestaba al jugar) */
 html,body,*{touch-action:manipulation}
+
+/* texto de la apertura del sobre en dorado, como «SOBRE n» */
+.so-hint{color:#e8b54a;font-family:var(--title);letter-spacing:.22em;font-size:14px;text-transform:uppercase}

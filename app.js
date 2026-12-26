@@ -153,6 +153,8 @@ const ASSETS = {
   barcoInicio: '/assets/fondos/barco-inicio.webp',
   reverso: '/assets/marcos/reverso.webp',
   reversoMini: '/assets/marcos/reverso-mini.webp',
+  reversoRoja: '/assets/marcos/reverso-roja.webp',
+  reversoRojaMini: '/assets/marcos/reverso-roja-mini.webp',
   emblema: '/assets/iconos/emblema.webp',
 };
 const ISLAS = [
@@ -184,22 +186,24 @@ const tierOf = card => RAREZA_A_TIER[(card.rareza || '').toUpperCase()] || 'comu
 const RAREZA_CLASE = { C: 'comun', UC: 'comun', R: 'comun', L: 'sr', SR: 'sr', P: 'sr', SEC: 'sec', SP: 'sec', MR: 'manga', MANGA: 'manga', SAM: 'samuel' };
 const rarityClass = card => 'r-' + (RAREZA_CLASE[(card.rareza || '').toUpperCase()] || (card.rareza ? 'sr' : 'none'));
 const SAM_STARS = '<div class="stars">' + [[12, 10], [82, 18], [20, 60], [88, 66], [50, 4]].map(([x, y], i) => `<i style="left:${x}%;top:${y}%;animation-delay:${i * .45}s"></i>`).join('') + '</div>';
+// Parte de atrás de cada carta: las especiales rojas llevan su reverso propio
+const reversoDe = (card, mini) => card.reverso === 'roja' ? (mini ? ASSETS.reversoRojaMini : ASSETS.reversoRoja) : (mini ? ASSETS.reversoMini : ASSETS.reverso);
 function cardHTML(card, { link = true, forceFront = false, isNew = false } = {}) {
   const open = forceFront || !!S.unlocked[card.num];
   const tag = link ? 'a' : 'div';
   const href = link ? ` href="#carta-${card.num}"` : '';
   if (!open) return `<${tag} class="card locked"${href} aria-label="Carta ${card.num} bloqueada"><div class="face rev dim">
-    <img src="${link ? ASSETS.reversoMini : ASSETS.reverso}" alt="" decoding="async" draggable="false">
+    <img src="${reversoDe(card, link)}" alt="" decoding="async" draggable="false">
     <span class="rnum">Nº ${card.num}</span><span class="rlock">${ICON.lock}</span></div></${tag}>`;
   const name = card.nombre || `Carta ${card.num}`;
   const rc = rarityClass(card);
   if (card.imagen) { // carta con ilustración propia: la imagen es la carta entera
     const src = link && card.miniatura ? card.miniatura : card.imagen;
-    return `<${tag} class="card open full ${rc}${isNew ? ' new' : ''}"${href} aria-label="${esc(name)}">${ribbon(card, link)}<div class="face front">
+    return `<${tag} class="card open full ${rc}${isNew ? ' new' : ''}"${href} data-reverso="${reversoDe(card, true)}" aria-label="${esc(name)}">${ribbon(card, link)}<div class="face front">
       <img class="cardimg" src="/${esc(src)}" alt="${esc(name)}" decoding="async" draggable="false">
       <div class="holo"></div><div class="glare"></div>${rc === 'r-samuel' ? SAM_STARS : ''}</div></${tag}>`;
   }
-  return `<${tag} class="card open ${rc}${isNew ? ' new' : ''}"${href} aria-label="${esc(name)}">${ribbon(card, link)}<div class="face front">
+  return `<${tag} class="card open ${rc}${isNew ? ' new' : ''}"${href} data-reverso="${reversoDe(card, true)}" aria-label="${esc(name)}">${ribbon(card, link)}<div class="face front">
     <div class="inner"><div class="art">${card.imagen ? `<img src="${esc(card.imagen)}" alt="">` : ICON.sil}</div>
     <div class="meta"><b>${esc(name)}</b><span>Nº ${card.num}/${totalTxt()}</span></div></div>
     ${card.rareza ? `<div class="badge">${esc(card.rareza)}</div>` : ''}
@@ -209,7 +213,7 @@ function ribbon(card, link) { const u = S.unlocked[card.num]; return link && u &
 function flipInNew() {
   const el = document.querySelector('.grid .card.new'); if (!el) return;
   const cover = document.createElement('div'); cover.className = 'flipcover';
-  cover.innerHTML = `<img src="${ASSETS.reversoMini}" alt="">`; el.appendChild(cover);
+  cover.innerHTML = `<img src="${el.dataset.reverso || ASSETS.reversoMini}" alt="">`; el.appendChild(cover);
   el.addEventListener('animationend', () => { cover.remove(); el.classList.remove('new'); }, { once: true });
 }
 function backHTML() {
@@ -613,15 +617,15 @@ function viewEscaner() {
   shell('escaner', `
     <div class="h"><h1>Escanear</h1></div>
     <div class="panel"><h2>Cámara</h2>
-      <p>Apunta al QR de tu sobre.</p>
+      
       <button class="btn" id="cam" style="margin-top:8px;width:100%">Abrir cámara</button>
       <div class="msg" id="cammsg"></div></div>
     <div class="panel"><h2>Desde una foto</h2>
-      <p>Si la cámara no funciona, haz o elige una foto del código.</p>
+      
       <label class="btn ghost" style="margin-top:8px">Elegir foto<input type="file" accept="image/*" id="qrfile" hidden></label>
       <div class="msg" id="qrmsg"></div></div>
     <div class="panel"><h2>Código manual</h2>
-      <p>Escribe el número del sobre (S1 a S12) o el código impreso bajo su QR.</p>
+      
       <form class="row" id="codeform" style="margin-top:8px"><input type="text" id="code" placeholder="S1 a S12 o sp-xxxxxxxxxx" autocomplete="off" autocapitalize="off" spellcheck="false">
       <button class="btn" type="submit">Abrir</button></form>
       <div class="msg" id="codemsg"></div></div>`);

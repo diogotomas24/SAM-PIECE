@@ -113,7 +113,8 @@
    "dedicatoria": null,
    "audio": null,
    "cancion": null,
-   "miniatura": "images/cartas/005-mini.webp"
+   "miniatura": "images/cartas/005-mini.webp",
+   "reverso": "roja"
   },
   {
    "id": 6,
@@ -203,7 +204,8 @@
     "Samuel"
    ],
    "modelos": [],
-   "miniatura": "images/cartas/010-mini.webp"
+   "miniatura": "images/cartas/010-mini.webp",
+   "reverso": "roja"
   },
   {
    "id": 11,
@@ -261,7 +263,8 @@
     "titulo": "ESPECIAL BB",
     "artista": "La Pantera",
     "spotify": "https://open.spotify.com/track/5VgNVL7mBhkhAHKd19AzPA"
-   }
+   },
+   "reverso": "roja"
   },
   {
    "id": 14,
@@ -1103,7 +1106,8 @@
    "dedicatoria": null,
    "audio": null,
    "cancion": null,
-   "miniatura": "images/cartas/060-mini.webp"
+   "miniatura": "images/cartas/060-mini.webp",
+   "reverso": "roja"
   },
   {
    "id": 61,
@@ -1157,7 +1161,8 @@
    "dedicatoria": null,
    "audio": null,
    "cancion": null,
-   "miniatura": "images/cartas/063-mini.webp"
+   "miniatura": "images/cartas/063-mini.webp",
+   "reverso": "roja"
   },
   {
    "id": 64,
