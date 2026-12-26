@@ -621,8 +621,8 @@ function viewEscaner() {
       <label class="btn ghost" style="margin-top:8px">Elegir foto<input type="file" accept="image/*" id="qrfile" hidden></label>
       <div class="msg" id="qrmsg"></div></div>
     <div class="panel"><h2>Código manual</h2>
-      <p>Escribe el código impreso bajo el QR del sobre.</p>
-      <form class="row" id="codeform" style="margin-top:8px"><input type="text" id="code" placeholder="sp-xxxxxxxxxx" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <p>Escribe el número del sobre (S1 a S12) o el código impreso bajo su QR.</p>
+      <form class="row" id="codeform" style="margin-top:8px"><input type="text" id="code" placeholder="S1 a S12 o sp-xxxxxxxxxx" autocomplete="off" autocapitalize="off" spellcheck="false">
       <button class="btn" type="submit">Abrir</button></form>
       <div class="msg" id="codemsg"></div></div>`);
   $('#cam').onclick = () => openScanner().catch(e => { const m = $('#cammsg'); if (m) { m.className = 'msg bad'; m.textContent = 'No se pudo abrir la cámara: ' + e.message + '. Usa una foto o el código.'; } });
@@ -631,6 +631,8 @@ function viewEscaner() {
     let v = $('#code').value.trim().toLowerCase().replace(/\s+/g, '');
     if (S.modoPruebas && /^0\d+$/.test(v)) { const c = S.byNum.get(String(parseInt(v, 10)).padStart(3, '0')); if (c) return unlockTest(c);
       const m = $('#codemsg'); m.className = 'msg bad'; m.textContent = 'No existe esa carta.'; return; }
+    const alias = /^s(1[0-2]|[1-9])$/.exec(v);
+    if (alias) { const def = S.sobresDef.find(x => x.n === +alias[1]); if (def) return abrirSobre(def, 'S' + def.n); }
     if (!v.startsWith('sp-')) v = 'sp-' + v.replace(/^sp/, '');
     if (!/^sp-[a-z0-9]{10}$/.test(v)) { const m = $('#codemsg'); m.className = 'msg bad'; m.textContent = 'El código tiene 10 caracteres después de «sp-».'; return; }
     handleCode(v);
@@ -821,6 +823,10 @@ async function handleCode(code) {
   if (attempts.length >= 6) { await dialog({ title: 'Demasiados intentos', body: 'Espera un minuto antes de probar otro código.' }); return go('escaner'); }
   const def = await sobreForCode(code);
   if (!def) { attempts.push(now); await dialog({ title: 'Código no reconocido', body: 'Este código no pertenece a ningún sobre de SAM PIECE.' }); return go('escaner'); }
+  return abrirSobre(def, code);
+}
+// Abre un sobre (desde QR o código): animación, isla y mapa
+async function abrirSobre(def, code) {
   if (S.sobres[def.n]) { toast('Ya habías abierto este sobre'); sobreFiltro = def.n; return go('coleccion'); }
   const cartas = S.cards.filter(c => c.sobre === def.n);
   unlockSobre(def.n, code);
