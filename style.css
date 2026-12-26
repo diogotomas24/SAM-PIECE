@@ -663,3 +663,6 @@ body{background:var(--navy-1)}
 .so-btn{margin-top:14px}
 .so-btn[hidden],.so-hint[hidden]{display:none}
 @media (prefers-reduced-motion: reduce){.so-card{animation:none}.so-env{transition:none}}
+
+/* en la apertura del sobre las cartas se ven con sus colores reales (sin brillo holográfico) */
+.so-card .front .holo,.so-card .front .glare{display:none !important}
